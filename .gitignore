@@ -17,3 +17,6 @@ npm-debug.log*
 
 # the early clickable prototype
 /prototype/
+
+# the built app page
+/native/dist/

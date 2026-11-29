@@ -5,7 +5,7 @@ import { DESKS, type Desk } from "@/lib/catalog";
 import type { ClaudeStatus, Job } from "@/lib/types";
 import { api } from "./api";
 import { Icon } from "./icons";
-import { go } from "./router";
+import { go, here } from "./router";
 import { say, useStore } from "./store";
 import { copyText } from "./ui";
 
@@ -41,12 +41,12 @@ export function useJobWatcher(): void {
           if (j.status === "error") say(j.error ?? "Claude couldn’t finish that.");
           if (j.status !== "done") continue;
           if (j.pieceId) await loadReviews(j.pieceId);
-          const here = window.location.pathname;
-          if (j.kind === "review" && !here.endsWith(`/review/${String(j.input.desk)}`))
+          const at = here();
+          if (j.kind === "review" && !at.endsWith(`/review/${String(j.input.desk)}`))
             say(`The ${jobName(j)} is ready`, "Open", () => go(`/pieces/${j.pieceId}/review/${String(j.input.desk)}`));
-          if (j.kind === "report" && !here.endsWith("/review/report"))
+          if (j.kind === "report" && !at.endsWith("/review/report"))
             say("The full report is ready", "Open", () => go(`/pieces/${j.pieceId}/review/report`));
-          if (j.kind === "research" && !here.startsWith("/research/"))
+          if (j.kind === "research" && !at.startsWith("/research/"))
             say("Your research is ready", "Open", () => go(`/research/${j.id}`));
           window.dispatchEvent(new CustomEvent("stet-job", { detail: j }));
         }
@@ -70,9 +70,11 @@ export function JobNotice({ job, big }: { job: Job; big?: boolean }) {
     ? "This is waiting for Claude"
     : job.status === "running"
       ? "Claude is reading"
-      : job.runner === "bridge"
-        ? "Waiting for Claude on your computer"
-        : "Starting";
+      : job.runner === "app"
+        ? "Claude is reading"
+        : job.runner === "bridge"
+          ? "Waiting for Claude on your computer"
+          : "Starting";
   return (
     <div className={big ? "loading" : "jobnote"}>
       <p>{text}</p>

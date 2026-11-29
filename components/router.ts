@@ -3,8 +3,10 @@
 import { usePathname } from "next/navigation";
 
 /** Moves around inside the app without asking the server for a page. */
+export const here = (): string => window.location.pathname;
+
 export function go(path: string, replace = false): void {
-  if (path === window.location.pathname) return;
+  if (path === here()) return;
   window.history[replace ? "replaceState" : "pushState"](null, "", path);
 }
 

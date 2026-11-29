@@ -91,3 +91,12 @@ export function imagesOf(doc: DocNode): string[] {
   walk(doc);
   return out;
 }
+
+export const numberedText = (doc: DocNode): string =>
+  blocksOf(doc)
+    .filter((b) => b.text.trim())
+    .map(
+      (b) =>
+        `[${b.index}]${b.type === "heading" ? ` (heading)` : b.type === "pullQuote" ? " (pull quote)" : b.type === "sourceQuote" ? " (quoted source, locked)" : b.type === "figure" ? " (image caption)" : ""} ${b.text}`,
+    )
+    .join("\n\n");

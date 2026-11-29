@@ -170,7 +170,7 @@ export interface Settings {
   house: string[];
 }
 
-export type ClaudeMode = "bridge" | "api" | "connector";
+export type ClaudeMode = "bridge" | "api" | "connector" | "app";
 
 export interface ClaudeStatus {
   mode: ClaudeMode;

@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { signOut } from "@/app/login/actions";
 import { Icon } from "./icons";
+import { downloadEverything, signOut } from "./platform";
 import { go, useRoute } from "./router";
 import { Search } from "./search";
 import { useStore } from "./store";
@@ -94,9 +94,14 @@ export function Frame({
                 >
                   <b>Connect Claude</b>
                 </button>
-                <a className="mi" href="/api/export" download onClick={close}>
+                <button
+                  onClick={() => {
+                    close();
+                    void downloadEverything();
+                  }}
+                >
                   <b>Download everything</b>
-                </a>
+                </button>
                 {boot?.signIn && (
                   <button onClick={() => void signOut()}>
                     <b>Sign out</b>

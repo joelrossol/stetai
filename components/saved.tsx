@@ -7,6 +7,7 @@ import { deepLink, hostOf } from "@/lib/url";
 import { api } from "./api";
 import { DrawerButton, Frame } from "./frame";
 import { Art, Icon } from "./icons";
+import { READS_PAGES } from "./platform";
 import { go } from "./router";
 import { fail, say, useStore } from "./store";
 import { IconButton, Seg, Wait, when } from "./ui";
@@ -74,11 +75,16 @@ function AddLink() {
       className="addlink"
       onSubmit={async (e) => {
         e.preventDefault();
-        const url = new FormData(e.currentTarget).get("url") as string;
+        const form = new FormData(e.currentTarget);
+        const url = form.get("url") as string;
+        const title = (form.get("title") as string | null)?.trim();
+        const passage = (form.get("passage") as string | null)?.trim();
         if (!url.trim()) return;
         setBusy(true);
         try {
-          const { saved, existed } = await api<{ saved: Saved; existed: boolean }>("/api/saved", { body: { fetch: url } });
+          const { saved, existed } = await api<{ saved: Saved; existed: boolean }>("/api/saved", {
+            body: { fetch: url, ...(title ? { title } : {}), ...(passage ? { highlights: [{ text: passage }] } : {}) },
+          });
           takeSaved(saved);
           go(`/saved/${saved.id}`);
           say(existed ? "Already saved. Moved to the top." : "Saved");
@@ -98,8 +104,21 @@ function AddLink() {
         disabled={busy}
         onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
       />
+      {!READS_PAGES && (
+        <>
+          <input name="title" className="rail-input" placeholder="Title (optional)" aria-label="Title" disabled={busy} />
+          <textarea
+            name="passage"
+            className="rail-input"
+            rows={3}
+            placeholder="A passage to keep (optional)"
+            aria-label="A passage to keep"
+            disabled={busy}
+          />
+        </>
+      )}
       <button className="pill primary sm" disabled={busy}>
-        {busy ? "Reading" : "Save"}
+        {busy ? "Saving" : "Save"}
       </button>
     </form>
   );
@@ -226,6 +245,59 @@ export function SavedView({ id }: { id: string | null }) {
   );
 }
 
+/** For when the page behind a link couldn't be read on its own. */
+function AddText({ item, onDone, onRead }: { item: Saved; onDone: (body: object) => Promise<void>; onRead: (s: Saved) => void }) {
+  const [pasting, setPasting] = useState(false);
+  const [busy, setBusy] = useState(false);
+  if (pasting)
+    return (
+      <form
+        className="blk"
+        onSubmit={(e) => {
+          e.preventDefault();
+          const text = (new FormData(e.currentTarget).get("text") as string).trim();
+          if (text) void onDone({ text });
+        }}
+      >
+        <h3>Text of the page</h3>
+        <textarea name="text" className="notebox" rows={8} autoFocus aria-label="Text of the page" />
+        <p className="acts">
+          <button className="pill primary sm">Keep</button>
+        </p>
+      </form>
+    );
+  return (
+    <div className="blk">
+      <h3>The page itself</h3>
+      <p className="muted">Keep its text here so you can search it and pull passages from it.</p>
+      <p className="acts">
+        {item.url && (
+          <button
+            className="pill line sm"
+            disabled={busy}
+            onClick={async () => {
+              setBusy(true);
+              try {
+                const s = await api<Saved>(`/api/saved/${item.id}/read`, { method: "POST" });
+                useStore.getState().takeSaved(s);
+                onRead(s);
+              } catch (e) {
+                fail(e);
+              }
+              setBusy(false);
+            }}
+          >
+            {busy ? "Reading" : "Read the page"}
+          </button>
+        )}
+        <button className="pill line sm" onClick={() => setPasting(true)}>
+          Paste its text
+        </button>
+      </p>
+    </div>
+  );
+}
+
 function SavedPanel({ id }: { id: string }) {
   const boot = useStore((s) => s.boot)!;
   const { takeSaved, replacePiece, createPiece, patchBoot } = useStore.getState();
@@ -318,7 +390,9 @@ function SavedPanel({ id }: { id: string }) {
         )}
         <div className="blk">
           <h3>Highlights</h3>
-          {s.highlights.length === 0 && <p className="muted">Select any passage below to keep it.</p>}
+          {s.highlights.length === 0 && (
+            <p className="muted">{s.text ? "Select any passage below to keep it." : "Passages you keep show up here."}</p>
+          )}
           {s.highlights.length > 0 && live.length > 0 && (
             <label className="muted to">
               Add to{" "}
@@ -409,6 +483,7 @@ function SavedPanel({ id }: { id: string }) {
             ))}
           </div>
         )}
+        {!READS_PAGES && !s.text && <AddText item={s} onDone={patch} onRead={(n) => setS(n)} />}
         {s.text && (
           <div className="blk art-t">
             {s.text

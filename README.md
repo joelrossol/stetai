@@ -11,6 +11,7 @@ A private writing studio for one person. You write in it, keep what you read in 
 - [Put it on Vercel](#put-it-on-vercel)
 - [Connect Claude](#connect-claude)
 - [Add the browser extension](#add-the-browser-extension)
+- [The installed Claude app](#the-installed-claude-app)
 - [Where your writing lives](#where-your-writing-lives)
 - [How it works](#how-it-works)
 - [Settings reference](#settings-reference)
@@ -239,6 +240,27 @@ For Chrome. Edge, Brave and Arc use the same kind of extension.
 
 Select a passage and press **Alt+Shift+S** (or right-click, or click the icon) to save the page with that passage as a highlight. Saving a page again adds the new highlight to it. The extension reads a page only when you ask it to, and its token can only add to your library.
 
+## The installed Claude app
+
+There's a second way to run Stet, with no website and no setup: as an app installed from Claude. It's the same editor, reviews and library, built as one page that runs in its own window.
+
+| | Installed Claude app | Web version |
+| --- | --- | --- |
+| **Claude** | Built in, on your plan | Bridge, API key or connector |
+| **Storage** | Claude's private storage for the app | Your Turso database, or a local file |
+| **Web research** | Through Claude Code on your Mac, after you allow "full access" | Through whichever connection you use |
+| **Browser extension** | No | Yes |
+
+```bash
+npm run build:app
+```
+
+This writes `native/dist/stet.html`. Publish it as a Claude artifact with the `db` (root rule: read and write `owner`), `user`, `sample`, `assets`, `downloads` and `desktop` capabilities, then choose **Install as app** in the Claude desktop app.
+
+**The demo.** The first time, the app asks whether to look around a demo or start. The demo lives only in that window's memory and never reaches storage. Once you start, it can't be reached again, on any device. Anyone else the app is shared with sees the demo and never your writing.
+
+The code is in `native/`. `native/backend/store.ts` is the only part that knows where things are kept.
+
 ## Where your writing lives
 
 On Vercel, in your Turso database. Locally, in `data/stet.db`. Nothing goes anywhere else except the text of a request when you ask Claude for one.
@@ -269,6 +291,7 @@ A review is a request in a queue. Whoever picks it up gets the instructions, the
 | `lib/claude/` | Instructions, the form answers take, and the checks on them |
 | `lib/server/` | Database, sign-in, queue, connector |
 | `bridge/` | The program that runs Claude Code |
+| `native/` | The installed Claude app |
 | `extension/` | The browser extension |
 
 Built with Next.js, React, Tiptap, libSQL, and the Anthropic and MCP SDKs.

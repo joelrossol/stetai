@@ -6,6 +6,7 @@ import { docWords, excerptOf } from "@/lib/doc/model";
 import type { Bootstrap, Finding, FindingState, Job, Label, Piece, PieceMeta, Review, SavedMeta } from "@/lib/types";
 import type { JobInput } from "@/lib/server/jobs";
 import { api, ApiError } from "./api";
+import { SAVE_DELAY } from "./platform";
 
 export type SaveState = "saved" | "dirty" | "saving" | "error" | "conflict";
 export interface Toast {
@@ -202,7 +203,7 @@ export const useStore = create<State>((set, get) => {
       keepDraft(id, cur.rev, pending.get(id)!);
       if (get().saving[id] === "conflict") return;
       mark(id, "dirty");
-      schedule(id, 800);
+      schedule(id, SAVE_DELAY);
     },
 
     flush: async (id) => {

@@ -6,6 +6,7 @@ import type { PieceMeta } from "@/lib/types";
 import { api } from "./api";
 import { Frame } from "./frame";
 import { DocIcon, Icon, NewDocIcon } from "./icons";
+import { SAMPLES_IN_STUDIO } from "./platform";
 import { go } from "./router";
 import { SavedCard } from "./saved";
 import { fail, useStore } from "./store";
@@ -54,29 +55,32 @@ function Welcome() {
       <div>
         <h1>Start something.</h1>
         <p className="last">
-          Your pieces will live here. If you’d like to look around first, add a sample studio with a finished review to try.
+          Your pieces will live here.
+          {SAMPLES_IN_STUDIO && " If you’d like to look around first, add a sample studio with a finished review to try."}
         </p>
         <div className="acts">
           <button className="pill primary" onClick={() => set({ dialog: "new" })}>
             <Icon name="plus" />
             New piece
           </button>
-          <button
-            className="pill line"
-            disabled={busy}
-            onClick={async () => {
-              setBusy(true);
-              try {
-                await api("/api/seed", { method: "POST" });
-                await load();
-              } catch (e) {
-                fail(e);
-              }
-              setBusy(false);
-            }}
-          >
-            {busy ? "Adding samples" : "Add sample studio"}
-          </button>
+          {SAMPLES_IN_STUDIO && (
+            <button
+              className="pill line"
+              disabled={busy}
+              onClick={async () => {
+                setBusy(true);
+                try {
+                  await api("/api/seed", { method: "POST" });
+                  await load();
+                } catch (e) {
+                  fail(e);
+                }
+                setBusy(false);
+              }}
+            >
+              {busy ? "Adding samples" : "Add sample studio"}
+            </button>
+          )}
         </div>
       </div>
     </section>

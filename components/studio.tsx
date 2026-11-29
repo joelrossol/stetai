@@ -7,7 +7,7 @@ import { useJobWatcher } from "./jobs";
 import { Pieces } from "./pieces";
 import { Research } from "./research";
 import { ReviewView } from "./review";
-import { useRoute } from "./router";
+import { here, useRoute } from "./router";
 import { SavedView } from "./saved";
 import { useStore } from "./store";
 import { Toast } from "./ui";
@@ -27,11 +27,7 @@ export function Studio() {
     const key = (e: KeyboardEvent) => {
       const t = e.target instanceof Element ? e.target : document.body;
       if (t.closest("input, textarea, select, [contenteditable='true'], dialog") || e.metaKey || e.ctrlKey || e.altKey) return;
-      if (
-        e.key.toLowerCase() === "n" &&
-        !document.querySelector("dialog[open]") &&
-        !window.location.pathname.includes("/review/")
-      ) {
+      if (e.key.toLowerCase() === "n" && !document.querySelector("dialog[open]") && !here().includes("/review/")) {
         e.preventDefault();
         useStore.getState().set({ dialog: "new" });
       }

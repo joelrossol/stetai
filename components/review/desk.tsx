@@ -417,7 +417,11 @@ export function DeskReview({ piece, desk }: { piece: Piece; desk: Desk }) {
             </label>
           </>
         )}
-        {review.dropped > 0 && <p className="cnt">{review.dropped} suggestions didn’t match your text and were left out.</p>}
+        {review.dropped > 0 && (
+          <p className="cnt">
+            {review.dropped} {review.dropped === 1 ? "suggestion" : "suggestions"} didn’t match your text and were left out.
+          </p>
+        )}
       </div>
       <div className="sub-s">
         {groups.map(

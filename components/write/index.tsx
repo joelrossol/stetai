@@ -13,6 +13,7 @@ import { ExportDialog } from "../dialogs";
 import { extensions } from "../editor/extensions";
 import { DrawerButton, Frame } from "../frame";
 import { Icon } from "../icons";
+import { downloadEverything } from "../platform";
 import { go } from "../router";
 import { fail, say, useStore, type SaveState } from "../store";
 import { IconButton, Menu, Wait, when } from "../ui";
@@ -289,9 +290,14 @@ function Editing({ piece }: { piece: Piece }) {
                 <b>Save a version now</b>
                 <span className="mono">⌘S</span>
               </button>
-              <a className="mi" href="/api/export" download onClick={close}>
+              <button
+                onClick={() => {
+                  close();
+                  void downloadEverything();
+                }}
+              >
                 <b>Download everything</b>
-              </a>
+              </button>
               <button
                 onClick={() => {
                   void setTrash(id, true);

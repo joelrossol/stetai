@@ -3,7 +3,8 @@ import type { PieceType, SavedKind, Status, Desk } from "@/lib/catalog";
 import { OUT } from "@/lib/claude/schemas";
 import { checkFindings } from "@/lib/claude/validate";
 import { snapshot } from "@/lib/doc/follow";
-import { blocksOf, docText, docWords, excerptOf, type DocNode } from "@/lib/doc/model";
+import { blocksOf, docText, docWords, excerptOf } from "@/lib/doc/model";
+import { sampleDoc } from "@/lib/sample/doc";
 import sample from "@/lib/sample/sample.json";
 import { all, batch, newId, now, one, run } from "./db";
 import { HttpError } from "./http";
@@ -13,16 +14,6 @@ import { destroyPiece, getPiece, listPieces, updatePiece } from "./pieces";
 import { addReview } from "./reviews";
 import { deleteSaved, listSaved, markUsed, saveItem } from "./saved";
 import { indexStatements } from "./search";
-
-/** Sample text marks italics with *asterisks*. */
-function inline(x: string): DocNode[] {
-  return x
-    .split(/(\*[^*]+\*)/)
-    .filter(Boolean)
-    .map((t) =>
-      t.startsWith("*") ? { type: "text", text: t.slice(1, -1), marks: [{ type: "italic" }] } : { type: "text", text: t },
-    );
-}
 
 /** Samples all carry this time, so one that has been worked on can be told apart. */
 const SAMPLE_TIME = "T16:00:00.000Z";
@@ -48,16 +39,7 @@ export async function addSamples(): Promise<{ pieces: number; saved: number }> {
   for (const p of sample.pieces) {
     const id = newId();
     pieceIds.set(p.key, id);
-    const doc: DocNode = {
-      type: "doc",
-      content: p.blocks.length
-        ? p.blocks.map((b) =>
-            b.t === "h2"
-              ? { type: "heading", attrs: { level: 2 }, content: inline(b.x) }
-              : { type: "paragraph", content: inline(b.x) },
-          )
-        : [{ type: "paragraph" }],
-    };
+    const doc = sampleDoc(p.blocks);
     const at = (d: string) => d + SAMPLE_TIME;
     await batch([
       {

@@ -19,7 +19,8 @@
     "bridge": "node bridge/bridge.mjs",
     "bridge:setup": "node bridge/bridge.mjs --setup",
     "check:secrets": "node scripts/check-secrets.mjs",
-    "prepare": "git config core.hooksPath .githooks || true"
+    "prepare": "git config core.hooksPath .githooks || true",
+    "build:app": "node native/build.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",
@@ -48,6 +49,7 @@
     "eslint-config-next": "^16.4.6",
     "prettier": "^3.10.1",
     "typescript": "^5.9.3",
+    "vite": "^8.3.8",
     "vitest": "^5.1.1"
   }
 }

@@ -1,0 +1,109 @@
+/* What only the installed app has: the welcome, the demo bar, and the strip under a phone's clock. */
+:root {
+  --font-ui: "Rubik";
+  --font-prose: "Newsreader";
+  --font-display: "Playfair Display";
+  --font-mono: "DM Mono";
+}
+html,
+body,
+#stet {
+  height: 100%;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 10;
+  background: var(--chrome);
+}
+.shell {
+  height: 100%;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+}
+.shell[data-demo] {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.shell > #app {
+  height: auto;
+  min-height: 0;
+}
+.demobar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 18px;
+  padding-block: 7px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 13.5px;
+}
+.demobar b {
+  font-weight: 500;
+}
+.demobar .pill {
+  padding: 5px 13px;
+}
+.welcome {
+  min-height: 100%;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 18px;
+  text-align: center;
+  padding-block: 48px;
+  padding-left: max(24px, env(safe-area-inset-left, 0px));
+  padding-right: max(24px, env(safe-area-inset-right, 0px));
+  overflow-y: auto;
+}
+.welcome h1 {
+  font: 500 clamp(30px, 4.4vw, 46px) / 1.1 var(--prose);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  max-width: 20ch;
+  margin-top: 8px;
+}
+.welcome > p:not(.small) {
+  font: 400 19px/1.5 var(--prose);
+  color: var(--ink-2);
+  max-width: 52ch;
+  text-wrap: pretty;
+}
+.welcome > .mark {
+  justify-self: center;
+}
+.welcome .wdocs {
+  display: flex;
+  gap: 18px;
+  margin-block: 10px 6px;
+}
+.welcome .wdocs .doc {
+  width: clamp(56px, 11vw, 92px);
+}
+.wacts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.wacts .pill {
+  padding: 11px 20px;
+}
+.bring {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  align-items: start;
+}
+.bring small {
+  display: block;
+  color: var(--ink-3);
+}
+.bad {
+  color: var(--del);
+}

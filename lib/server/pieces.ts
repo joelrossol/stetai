@@ -1,7 +1,9 @@
 import "server-only";
 import { z } from "zod";
 import { PIECE_TYPES, STATUSES, type PieceType, type Status } from "@/lib/catalog";
-import { blocksOf, docText, docWords, emptyDoc, excerptOf, type DocNode } from "@/lib/doc/model";
+import { docText, docWords, emptyDoc, excerptOf, type DocNode } from "@/lib/doc/model";
+
+export { numberedText } from "@/lib/doc/model";
 import type { Piece, PieceMeta, VersionMeta } from "@/lib/types";
 import { all, batch, newId, now, one, run, type Row } from "./db";
 import { HttpError } from "./http";
@@ -250,12 +252,3 @@ export async function appendToPiece(pieceId: string, nodes: DocNode[]): Promise<
   const trimmed = last && last.type === "paragraph" && !last.content?.length ? content.slice(0, -1) : content;
   return updatePiece(pieceId, { doc: { type: "doc", content: [...trimmed, ...nodes] }, rev: cur.rev });
 }
-
-export const numberedText = (doc: DocNode): string =>
-  blocksOf(doc)
-    .filter((b) => b.text.trim())
-    .map(
-      (b) =>
-        `[${b.index}]${b.type === "heading" ? ` (heading)` : b.type === "pullQuote" ? " (pull quote)" : b.type === "sourceQuote" ? " (quoted source, locked)" : b.type === "figure" ? " (image caption)" : ""} ${b.text}`,
-    )
-    .join("\n\n");
