@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Save to Stet</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="popup">
+    <form id="form">
+      <h1 id="title">Reading the page</h1>
+      <p id="source" class="muted"></p>
+      <blockquote id="highlight" hidden></blockquote>
+      <label>Why you're keeping it<textarea id="note" rows="2" placeholder="Optional"></textarea></label>
+      <label>Labels<input id="labels" placeholder="Separate with commas" /></label>
+      <button id="save" disabled>Save</button>
+      <p id="status" role="status"></p>
+    </form>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

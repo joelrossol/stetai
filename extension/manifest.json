@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Save to Stet",
+  "version": "0.1.0",
+  "description": "Saves the page, passage or link you're looking at to your own copy of Stet.",
+  "permissions": ["activeTab", "scripting", "contextMenus", "storage"],
+  "optional_host_permissions": ["https://*/*", "http://localhost/*", "http://127.0.0.1/*"],
+  "action": { "default_popup": "popup.html", "default_title": "Save to Stet" },
+  "background": { "service_worker": "worker.js", "type": "module" },
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "commands": {
+    "save-page": { "suggested_key": { "default": "Alt+Shift+S" }, "description": "Save this page or the passage you selected" }
+  }
+}

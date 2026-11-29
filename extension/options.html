@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Save to Stet options</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="options">
+    <form id="form">
+      <h1>Connect to your Stet</h1>
+      <p class="muted">
+        In Stet, open Settings, then Connections, and make an extension token. It can save things to your library and nothing
+        else.
+      </p>
+      <label>Address<input id="url" type="url" required placeholder="https://your-stet.vercel.app" /></label>
+      <label>Token<input id="token" type="password" autocomplete="off" required placeholder="stet_capture_…" /></label>
+      <button>Connect</button>
+      <p id="status" role="status"></p>
+      <p class="muted">
+        Chrome will ask whether this extension may talk to that address. Keyboard shortcut: Alt+Shift+S saves the page you're on,
+        or the passage you selected.
+      </p>
+    </form>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

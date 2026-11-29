@@ -1,0 +1,1974 @@
+{
+  "folders": [
+    {
+      "key": "criticism",
+      "name": "Criticism",
+      "parent": null
+    },
+    {
+      "key": "film",
+      "name": "Film",
+      "parent": "criticism"
+    },
+    {
+      "key": "television",
+      "name": "Television",
+      "parent": "criticism"
+    },
+    {
+      "key": "books",
+      "name": "Books",
+      "parent": "criticism"
+    },
+    {
+      "key": "newsletter",
+      "name": "Newsletter",
+      "parent": null
+    },
+    {
+      "key": "essays",
+      "name": "Essays",
+      "parent": null
+    }
+  ],
+  "pieces": [
+    {
+      "key": "p1",
+      "title": "The Second Act Problem",
+      "type": "criticism",
+      "status": "Revising",
+      "folder": "television",
+      "labels": ["streaming", "endings"],
+      "dek": "On The Long Harbor, and what happens to a story that is never allowed to get worse",
+      "work": "The Long Harbor",
+      "created": "2026-11-21",
+      "edited": "2026-11-28",
+      "published": null,
+      "due": "2026-12-04",
+      "blocks": [
+        {
+          "t": "p",
+          "x": "Somewhere in the fourth hour of *The Long Harbor*, the harbormasters daughter finds her father’s second set of books. She reads them by the light of the ice machine, turning each page with the back of her hand because her fingers are wet, and we understand before she does that the town has been lying to her all her life. It is the best scene of the year. Then the episode ends, the next one begins, and the show behaved as though nothing had happened."
+        },
+        {
+          "t": "p",
+          "x": "I think it could perhaps be argued that this is not a mistake. It is a thing that has become more and more common in television made for streaming: the story that declines to get worse. A secret surfaces and sinks again. A marriage cracks in one episode and is fine in the next. The characters are always about to lose something, and the season ends before they do."
+        },
+        {
+          "t": "h2",
+          "x": "What a second act is for"
+        },
+        {
+          "t": "p",
+          "x": "A second act is where a story renders its narrative stakes concrete. The first act can promise anything, because promises are free. The third act can only collect what the second one has put in debt. Take the middle away and you are left with a beautiful door and a beautiful room and no hallway, no passage, no way of getting from the one to the other."
+        },
+        {
+          "t": "p",
+          "x": "Older television understood this out of necessity. With twenty-two hours to fill, a writers’ room recieved a simple choice: break something or repeat yourself. Most shows did both, and the the good ones broke things on purpose."
+        },
+        {
+          "t": "p",
+          "x": "I don’t mean that the old way was better. Necessity produced a great deal of filler, and nobody misses the amnesia. But a show with that much time had to fill some of it with various different kinds of consequence."
+        },
+        {
+          "t": "h2",
+          "x": "Three hours of weather"
+        },
+        {
+          "t": "p",
+          "x": "The three episodes that follow the discovery are lovely to look at. There is fog. There are ropes. There is a long, nearly silent sequence in which the Harbor Master repairs a net, and it is shot so patiently and lit so carefully and scored so sparely that it took me most of a second viewing to notice that it has nothing to do with anything that comes before it or after it."
+        },
+        {
+          "t": "p",
+          "x": "The books, and the girl who found them, is not mentioned once. When the Harbor Master finally sits down across from his daughter, they discuss the price of diesel. This is why it fails. A show about a town that will not speak has decided, for reasons of its own, to go along."
+        },
+        {
+          "t": "h2",
+          "x": "The forgiveness problem"
+        },
+        {
+          "t": "p",
+          "x": "What it wants from us instead is forgiveness. The finale insists that we forgive a man whose crime we have been shown and whose consequences we have not. “He did what the water let him do,” his brother says at the grave, and the music agrees. The line is good. It would be a great deal better if the season had spent a single hour in that water."
+        },
+        {
+          "t": "p",
+          "x": "To have forgiven him, we would have needed to see what he cost people, which the show withholds, because mercy is cheap without a bill."
+        },
+        {
+          "t": "p",
+          "x": "At the end of the day, a story that cannot get worse cannot get better either. It can only continue, which is what this one has been renewed to do."
+        },
+        {
+          "t": "h2",
+          "x": "What the ice machine knows"
+        },
+        {
+          "t": "p",
+          "x": "I keep going back to that room behind the fish market. The Harbor Master’s daughter closes the second book, sets it exactly where she found it, and stands there for a while with her hands dripping. Nobody comes in. The ice machine hums. It is a metaphor for everything the show refuses to say."
+        }
+      ]
+    },
+    {
+      "key": "p2",
+      "title": "Against the Reboot",
+      "type": "criticism",
+      "status": "Published",
+      "folder": "film",
+      "labels": ["adaptation"],
+      "dek": "",
+      "work": "",
+      "created": "2026-11-19",
+      "edited": "2026-11-27",
+      "published": "2026-11-27",
+      "due": null,
+      "blocks": [
+        {
+          "t": "p",
+          "x": "Every remake begins with an apology. Sometimes it is a cameo, sometimes a joke about how nobody asked for this, and sometimes it is only the reverence with which a familiar prop is lifted into the light. The apology is the tell. A film that had a reason to exist would simply start."
+        },
+        {
+          "t": "p",
+          "x": "*Night Ferry*, the third version of a story that was finished the first time, apologizes for eleven minutes. Then it plays the old theme on a new cello, and you can feel the theater relax. We have been forgiven for coming."
+        }
+      ]
+    },
+    {
+      "key": "p3",
+      "title": "The Review as a Love Letter",
+      "type": "blog",
+      "status": "Published",
+      "folder": "essays",
+      "labels": ["craft"],
+      "dek": "",
+      "work": "",
+      "created": "2026-11-12",
+      "edited": "2026-11-20",
+      "published": "2026-11-20",
+      "due": null,
+      "blocks": [
+        {
+          "t": "p",
+          "x": "The best reviews I have read were written by people who had been let down by something they loved. Disappointment pays a kind of attention that praise does not. It remembers the exact line."
+        },
+        {
+          "t": "p",
+          "x": "I used to think a critic’s job was to be right. Now I think it is to be specific for long enough that being right becomes beside the point."
+        }
+      ]
+    },
+    {
+      "key": "p4",
+      "title": "What the Camera Forgives",
+      "type": "criticism",
+      "status": "Published",
+      "folder": "film",
+      "labels": ["attention", "craft"],
+      "dek": "",
+      "work": "",
+      "created": "2026-11-05",
+      "edited": "2026-11-13",
+      "published": "2026-11-13",
+      "due": null,
+      "blocks": [
+        {
+          "t": "p",
+          "x": "A close-up is a promise that the face is worth it. Directors know this, which is why the villains in *Salt and Copper* are always filmed from across a room. We are never near enough to wonder what they had for breakfast."
+        },
+        {
+          "t": "p",
+          "x": "Move the camera six feet and the film falls apart, because the film is made of those six feet."
+        }
+      ]
+    },
+    {
+      "key": "p5",
+      "title": "Notes on Reading Slowly",
+      "type": "newsletter",
+      "status": "Published",
+      "folder": "newsletter",
+      "labels": ["attention"],
+      "dek": "",
+      "work": "",
+      "created": "2026-11-01",
+      "edited": "2026-11-06",
+      "published": "2026-11-06",
+      "due": null,
+      "blocks": [
+        {
+          "t": "p",
+          "x": "This week I read forty pages. I want to defend that number. I read them the way you walk a dog that has found something in a hedge, which is to say with no say in the matter."
+        },
+        {
+          "t": "p",
+          "x": "Below are three things I noticed only because I was going slowly enough to notice them, and one I wish I hadn’t."
+        }
+      ]
+    },
+    {
+      "key": "p6",
+      "title": "The Unreliable Map",
+      "type": "criticism",
+      "status": "Published",
+      "folder": "books",
+      "labels": ["memory"],
+      "dek": "",
+      "work": "",
+      "created": "2026-10-20",
+      "edited": "2026-10-30",
+      "published": "2026-10-30",
+      "due": null,
+      "blocks": [
+        {
+          "t": "p",
+          "x": "There is a map at the front of *The Cartographer’s Widow*, and it is wrong. The river runs the wrong way. The narrator’s house sits on the far bank. Nobody in the novel mentions it, and the publisher’s note thanks three people for checking it."
+        },
+        {
+          "t": "p",
+          "x": "I spent the first hundred pages annoyed and the next hundred afraid that I had understood why."
+        }
+      ]
+    },
+    {
+      "key": "p7",
+      "title": "Every Ending Is a Refund Policy",
+      "type": "blog",
+      "status": "Published",
+      "folder": "television",
+      "labels": ["endings", "streaming"],
+      "dek": "",
+      "work": "",
+      "created": "2026-10-14",
+      "edited": "2026-10-23",
+      "published": "2026-10-23",
+      "due": null,
+      "blocks": [
+        {
+          "t": "p",
+          "x": "Audiences talk about endings the way customers talk about returns. We were promised something. We kept the receipt. The finale arrives and the line forms at the counter."
+        },
+        {
+          "t": "p",
+          "x": "I have stood in that line. I would like to make the case for leaving it."
+        }
+      ]
+    },
+    {
+      "key": "p8",
+      "title": "Who Is the Narrator Talking To?",
+      "type": "criticism",
+      "status": "Published",
+      "folder": "books",
+      "labels": ["craft"],
+      "dek": "",
+      "work": "",
+      "created": "2026-10-01",
+      "edited": "2026-10-09",
+      "published": "2026-10-09",
+      "due": null,
+      "blocks": [
+        {
+          "t": "p",
+          "x": "First-person novels rarely admit how strange they are. Someone is speaking, at length, in paragraphs, to nobody. We agree not to ask who is in the room."
+        },
+        {
+          "t": "p",
+          "x": "*Small Hours at the Orrery* asks on page one, and then spends the rest of the book declining to answer."
+        }
+      ]
+    },
+    {
+      "key": "p9",
+      "title": "A Short Defense of Long Movies",
+      "type": "newspaper",
+      "status": "Published",
+      "folder": "film",
+      "labels": ["attention"],
+      "dek": "",
+      "work": "",
+      "created": "2026-09-25",
+      "edited": "2026-10-02",
+      "published": "2026-10-02",
+      "due": null,
+      "blocks": [
+        {
+          "t": "p",
+          "x": "The complaint is always about the running time and never about the time. Three hours is nothing. I have spent three hours choosing a lamp."
+        },
+        {
+          "t": "p",
+          "x": "What people mean is that the film did not change them at a fast enough rate to distract them from being in a chair."
+        }
+      ]
+    },
+    {
+      "key": "p10",
+      "title": "The Soundtrack Knows Before You Do",
+      "type": "criticism",
+      "status": "Published",
+      "folder": "film",
+      "labels": ["craft"],
+      "dek": "",
+      "work": "",
+      "created": "2026-09-16",
+      "edited": "2026-09-25",
+      "published": "2026-09-25",
+      "due": null,
+      "blocks": [
+        {
+          "t": "p",
+          "x": "Four notes into the opening of *Low Country*, you know who is going to die. You do not know that you know. The film is counting on the difference."
+        },
+        {
+          "t": "p",
+          "x": "Music in movies is usually described as a mood. I think it is closer to a leak."
+        }
+      ]
+    },
+    {
+      "key": "p11",
+      "title": "Rereading in Public",
+      "type": "newsletter",
+      "status": "Published",
+      "folder": "newsletter",
+      "labels": ["memory"],
+      "dek": "",
+      "work": "",
+      "created": "2026-09-14",
+      "edited": "2026-09-18",
+      "published": "2026-09-18",
+      "due": null,
+      "blocks": [
+        {
+          "t": "p",
+          "x": "I reread a novel I loved at nineteen and discovered that I had made up the ending. My version was better, and I am not ready to talk about it."
+        },
+        {
+          "t": "p",
+          "x": "Instead, here is a list of other things I have misremembered in print."
+        }
+      ]
+    },
+    {
+      "key": "p12",
+      "title": "First Issue: Why Fridays",
+      "type": "newsletter",
+      "status": "Published",
+      "folder": "newsletter",
+      "labels": [],
+      "dek": "",
+      "work": "",
+      "created": "2026-09-08",
+      "edited": "2026-09-11",
+      "published": "2026-09-11",
+      "due": null,
+      "blocks": [
+        {
+          "t": "p",
+          "x": "One piece a week, on Fridays, about something I could not stop arguing with. That is the whole plan."
+        },
+        {
+          "t": "p",
+          "x": "I picked Friday because it is the day I am least likely to be reasonable."
+        }
+      ]
+    },
+    {
+      "key": "p13",
+      "title": "The Trouble with Likeable Villains",
+      "type": "newspaper",
+      "status": "Draft",
+      "folder": "essays",
+      "labels": ["craft"],
+      "dek": "",
+      "work": "",
+      "created": "2026-11-15",
+      "edited": "2026-11-26",
+      "published": null,
+      "due": "2026-12-11",
+      "blocks": [
+        {
+          "t": "p",
+          "x": "We have been told for so long that the best villains are the ones we understand that nobody has checked whether it is true."
+        },
+        {
+          "t": "p",
+          "x": "Understanding is not the same as liking, and liking is not the same as being charmed for forty minutes by an expensive actor eating an apple."
+        }
+      ]
+    },
+    {
+      "key": "p14",
+      "title": "Museum of Unfinished Shows",
+      "type": "blog",
+      "status": "Draft",
+      "folder": "television",
+      "labels": ["endings", "memory"],
+      "dek": "",
+      "work": "",
+      "created": "2026-11-10",
+      "edited": "2026-11-22",
+      "published": null,
+      "due": null,
+      "blocks": [
+        {
+          "t": "p",
+          "x": "Imagine a building with one room for every series that stopped in the middle of a sentence."
+        },
+        {
+          "t": "p",
+          "x": "I would start in the east wing, with the doctors."
+        }
+      ]
+    },
+    {
+      "key": "p15",
+      "title": "On Being Spoiled",
+      "type": "blog",
+      "status": "Idea",
+      "folder": "essays",
+      "labels": ["attention", "endings"],
+      "dek": "",
+      "work": "",
+      "created": "2026-11-24",
+      "edited": "2026-11-24",
+      "published": null,
+      "due": null,
+      "blocks": [
+        {
+          "t": "p",
+          "x": "Does knowing the ending ruin a story, or does it only ruin the first kind of reading? Look at the pieces on slow reading and on rereading. Possible way in: the friend who reads last pages first."
+        }
+      ]
+    },
+    {
+      "key": "p16",
+      "title": "Footnotes as Gossip",
+      "type": "newspaper",
+      "status": "Idea",
+      "folder": "books",
+      "labels": ["craft"],
+      "dek": "",
+      "work": "",
+      "created": "2026-11-18",
+      "edited": "2026-11-18",
+      "published": null,
+      "due": null,
+      "blocks": [
+        {
+          "t": "p",
+          "x": "A footnote is where a book lowers its voice. Collect five that are better than the page they hang from."
+        }
+      ]
+    },
+    {
+      "key": "p17",
+      "title": "Why Do Fictional Critics Always Write by Hand?",
+      "type": "blog",
+      "status": "Idea",
+      "folder": "essays",
+      "labels": [],
+      "dek": "",
+      "work": "",
+      "created": "2026-11-25",
+      "edited": "2026-11-25",
+      "published": null,
+      "due": null,
+      "blocks": []
+    },
+    {
+      "key": "p18",
+      "title": "The Case for the Boring Establishing Shot",
+      "type": "criticism",
+      "status": "Idea",
+      "folder": "film",
+      "labels": [],
+      "dek": "",
+      "work": "",
+      "created": "2026-11-20",
+      "edited": "2026-11-20",
+      "published": null,
+      "due": null,
+      "blocks": []
+    },
+    {
+      "key": "p19",
+      "title": "What a Trailer Owes You",
+      "type": "newspaper",
+      "status": "Idea",
+      "folder": "film",
+      "labels": [],
+      "dek": "",
+      "work": "",
+      "created": "2026-11-16",
+      "edited": "2026-11-16",
+      "published": null,
+      "due": null,
+      "blocks": []
+    }
+  ],
+  "saved": [
+    {
+      "key": "s1",
+      "kind": "Article",
+      "title": "Act Breaks Without Breaks",
+      "source": "Midseason Review",
+      "length": "",
+      "url": "https://example.com/act-breaks-without-breaks",
+      "labels": ["streaming", "craft"],
+      "text": "When the commercial left, so did the cliff. A study of 140 pilots found that major reversals fell by a third once ad breaks were removed, and that the ones left behind moved toward the end of the hour.\n\nWriters interviewed for the study described the change as a relief first and a problem second.",
+      "highlights": [
+        {
+          "text": "Major reversals fell by a third once ad breaks were removed.",
+          "at": ""
+        },
+        {
+          "text": "A relief first and a problem second.",
+          "at": ""
+        }
+      ],
+      "used": []
+    },
+    {
+      "key": "s2",
+      "kind": "Video",
+      "title": "Twenty-Two a Year",
+      "source": "Room Tone",
+      "length": "48:12",
+      "url": "https://example.com/twenty-two-a-year",
+      "labels": ["streaming", "craft"],
+      "text": "A former showrunner walks through a season of network television, week by week, and explains why long seasons forced writers to break things.",
+      "highlights": [
+        {
+          "text": "You broke a character because it was February.",
+          "at": "31:40"
+        },
+        {
+          "text": "We stopped hurting people because nobody was coming back after a commercial.",
+          "at": "36:05"
+        }
+      ],
+      "used": ["p1"]
+    },
+    {
+      "key": "s3",
+      "kind": "Post",
+      "title": "An earlier draft gave the line to the daughter. Same words. Completely different show.",
+      "source": "Teleplay Weekly",
+      "length": "",
+      "url": "https://example.com/an-earlier-draft-gave-the-line-to-the-daughter-same-words-completely-different-show",
+      "labels": ["endings"],
+      "text": "",
+      "highlights": [
+        {
+          "text": "An earlier draft gave the line to the daughter.",
+          "at": ""
+        }
+      ],
+      "used": ["p1"]
+    },
+    {
+      "key": "s4",
+      "kind": "Article",
+      "title": "The Flat Middle",
+      "source": "Canto Quarterly",
+      "length": "",
+      "url": "https://example.com/the-flat-middle",
+      "labels": ["streaming", "endings"],
+      "text": "Comedy noticed first. In the half-hour, nothing is at risk for longer than a cold open, and the form has reorganized itself around comfort.\n\nThe drama is now catching up, which is to say slowing down.",
+      "highlights": [
+        {
+          "text": "Nothing is at risk for longer than a cold open.",
+          "at": ""
+        }
+      ],
+      "used": []
+    },
+    {
+      "key": "s5",
+      "kind": "Article",
+      "title": "In Praise of the Plateau",
+      "source": "Canto Quarterly",
+      "length": "",
+      "url": "https://example.com/in-praise-of-the-plateau",
+      "labels": ["attention", "streaming"],
+      "text": "The complaint that nothing happens has never been made by someone who was paying attention. Stillness is a stake. Ask anyone who has waited for a phone call.\n\nSlow television asks us to notice, and noticing has consequences of its own.",
+      "highlights": [
+        {
+          "text": "Stillness is a stake. Ask anyone who has waited for a phone call.",
+          "at": ""
+        }
+      ],
+      "used": []
+    },
+    {
+      "key": "s6",
+      "kind": "Video",
+      "title": "How Sound Editors Build Dread",
+      "source": "Cutting Room Floor",
+      "length": "22:07",
+      "url": "https://example.com/how-sound-editors-build-dread",
+      "labels": ["craft"],
+      "text": "A sound editor rebuilds one scene four times using only room tone.",
+      "highlights": [
+        {
+          "text": "Silence is the loudest thing you can buy.",
+          "at": "09:14"
+        }
+      ],
+      "used": ["p10"]
+    },
+    {
+      "key": "s7",
+      "kind": "Post",
+      "title": "Every finale discourse is really a discourse about episode five.",
+      "source": "@latefeeder",
+      "length": "",
+      "url": "https://example.com/every-finale-discourse-is-really-a-discourse-about-episode-five",
+      "labels": ["endings"],
+      "text": "",
+      "highlights": [
+        {
+          "text": "Every finale discourse is really a discourse about episode five.",
+          "at": ""
+        }
+      ],
+      "used": ["p7"]
+    },
+    {
+      "key": "s8",
+      "kind": "Article",
+      "title": "What Readers Skip",
+      "source": "The Long Column",
+      "length": "",
+      "url": "https://example.com/what-readers-skip",
+      "labels": ["attention"],
+      "text": "Eye-tracking will tell you where a reader stopped. It will not tell you that they went to make tea and thought about you.",
+      "highlights": [
+        {
+          "text": "It will not tell you that they went to make tea and thought about you.",
+          "at": ""
+        }
+      ],
+      "used": ["p5"]
+    },
+    {
+      "key": "s9",
+      "kind": "Article",
+      "title": "The Third Remake Is Always a Confession",
+      "source": "Northlight Magazine",
+      "length": "",
+      "url": "https://example.com/the-third-remake-is-always-a-confession",
+      "labels": ["adaptation"],
+      "text": "By the third version, the studio is no longer adapting a story. It is adapting its memory of being loved.",
+      "highlights": [
+        {
+          "text": "It is adapting its memory of being loved.",
+          "at": ""
+        }
+      ],
+      "used": ["p2"]
+    },
+    {
+      "key": "s10",
+      "kind": "Video",
+      "title": "Reading a Map That Lies",
+      "source": "Paper Architecture",
+      "length": "14:55",
+      "url": "https://example.com/reading-a-map-that-lies",
+      "labels": ["memory"],
+      "text": "A tour of deliberately wrong maps in fiction, from frontispieces to endpapers.",
+      "highlights": [
+        {
+          "text": "The wrong river is the only honest thing on it.",
+          "at": "05:31"
+        }
+      ],
+      "used": ["p6"]
+    },
+    {
+      "key": "s11",
+      "kind": "Post",
+      "title": "A critic is someone who was paying attention and is annoyed that you weren’t.",
+      "source": "@marginalia_",
+      "length": "",
+      "url": "https://example.com/a-critic-is-someone-who-was-paying-attention-and-is-annoyed-that-you-weren-t",
+      "labels": ["craft"],
+      "text": "",
+      "highlights": [
+        {
+          "text": "A critic is someone who was paying attention.",
+          "at": ""
+        }
+      ],
+      "used": ["p3"]
+    },
+    {
+      "key": "s12",
+      "kind": "Article",
+      "title": "Renewed, Therefore Unfinished",
+      "source": "Midseason Review",
+      "length": "",
+      "url": "https://example.com/renewed-therefore-unfinished",
+      "labels": ["streaming", "endings"],
+      "text": "An early renewal is a gift to everyone but the ending. Once a show knows it will return, it loses the courage to stop.",
+      "highlights": [
+        {
+          "text": "An early renewal is a gift to everyone but the ending.",
+          "at": ""
+        }
+      ],
+      "used": []
+    }
+  ],
+  "reviews": {
+    "argument": {
+      "summary": "Your premise is stated in part early on and in full near the end. The support is good. The order hides it.",
+      "findings": [
+        {
+          "tone": "note",
+          "joins_to": null,
+          "quote": "the story that declines to get worse",
+          "text": "And a story that can’t get worse can’t make us care how it ends.",
+          "alternatives": [
+            {
+              "label": "Shorter",
+              "text": "Nothing it does can matter."
+            },
+            {
+              "label": "Plainer",
+              "text": "That makes it hard to care what happens."
+            },
+            {
+              "label": "Sharper",
+              "text": "It is asking for feelings it hasn’t paid for."
+            }
+          ],
+          "scale": null,
+          "saved_id": null,
+          "category": "Thesis and central argument",
+          "rating": "Needs work",
+          "label": "Half a premise",
+          "why": "This names the habit but not why it matters. Your real premise, that stories like this can’t earn anything, waits until the tenth paragraph.",
+          "block": 1,
+          "action": "insert_after"
+        },
+        {
+          "tone": "note",
+          "joins_to": null,
+          "quote": "cannot get worse cannot get better either",
+          "text": "",
+          "alternatives": [],
+          "scale": null,
+          "saved_id": null,
+          "category": "Thesis and central argument",
+          "rating": "Strong",
+          "label": "Your real premise",
+          "why": "Clear, arguable and memorable. It is the sentence a reader would quote.",
+          "block": 12,
+          "action": "note"
+        },
+        {
+          "tone": "note",
+          "joins_to": null,
+          "quote": "Older television understood this out of necessity",
+          "text": "",
+          "alternatives": [],
+          "scale": null,
+          "saved_id": null,
+          "category": "Logical integrity",
+          "rating": "Solid",
+          "label": "Necessity does two jobs",
+          "why": "You credit necessity with the shows that broke things and then blame it for the filler. Say which one matters to your case.",
+          "block": 4,
+          "action": "note"
+        },
+        {
+          "tone": "note",
+          "joins_to": null,
+          "quote": "whose consequences we have not",
+          "text": "",
+          "alternatives": [],
+          "scale": null,
+          "saved_id": null,
+          "category": "Logical integrity",
+          "rating": "Strong",
+          "label": "This step holds",
+          "why": "No consequences shown, so no grounds for forgiveness. You show the first half and the second follows.",
+          "block": 10,
+          "action": "note"
+        },
+        {
+          "tone": "note",
+          "joins_to": null,
+          "quote": "television made for streaming",
+          "text": "a certain kind of prestige television",
+          "alternatives": [
+            {
+              "label": "Shorter",
+              "text": "prestige television"
+            },
+            {
+              "label": "Plainer",
+              "text": "some television made for streaming"
+            },
+            {
+              "label": "Sharper",
+              "text": "the sort of television that gets called a ten-hour movie"
+            }
+          ],
+          "scale": null,
+          "saved_id": null,
+          "category": "Intellectual rigor",
+          "rating": "Needs work",
+          "label": "One show, whole medium",
+          "why": "A single example carries a claim about all of streaming. Narrow it, or add a second show.",
+          "block": 1,
+          "action": "replace"
+        },
+        {
+          "tone": "note",
+          "joins_to": null,
+          "quote": "for reasons of its own",
+          "text": "",
+          "alternatives": [],
+          "scale": null,
+          "saved_id": null,
+          "category": "Intellectual rigor",
+          "rating": "Needs work",
+          "label": "You wave at a motive",
+          "why": "Naming one reason would turn an observation into an argument. The early renewal you mention later may be it.",
+          "block": 8,
+          "action": "note"
+        },
+        {
+          "tone": "note",
+          "joins_to": null,
+          "quote": "The ice machine hums.",
+          "text": "",
+          "alternatives": [],
+          "scale": null,
+          "saved_id": null,
+          "category": "Rhetorical effectiveness",
+          "rating": "Strong",
+          "label": "The image makes the case",
+          "why": "Nobody speaks and the machine goes on. That is your thesis without the words.",
+          "block": 14,
+          "action": "note"
+        }
+      ]
+    },
+    "prose": {
+      "summary": "Dry, confident and easy to follow. The opening image hooks, but its first words make the reader wait.",
+      "findings": [
+        {
+          "tone": "note",
+          "joins_to": null,
+          "quote": "promises are free",
+          "text": "",
+          "alternatives": [],
+          "scale": {
+            "labels": ["Anyone", "Curious general reader", "Magazine reader", "Specialist", "Academic"],
+            "at": 1
+          },
+          "saved_id": null,
+          "category": "Clarity and accessibility",
+          "rating": "Strong",
+          "label": "Reader level",
+          "why": "Plain verbs and short clauses. A curious general reader will follow all of it. It assumes they know what a writers’ room and a finale are.",
+          "block": 3,
+          "action": "note"
+        },
+        {
+          "tone": "note",
+          "joins_to": null,
+          "quote": "they discuss the price of diesel",
+          "text": "",
+          "alternatives": [],
+          "scale": {
+            "labels": ["Earnest", "Light", "Dry", "Barbed", "Savage"],
+            "at": 2
+          },
+          "saved_id": null,
+          "category": "Tone and voice",
+          "rating": "Strong",
+          "label": "Wit",
+          "why": "Deadpan. The jokes land hardest when you state something absurd and keep walking. This line and the amnesia one are the best two.",
+          "block": 8,
+          "action": "note"
+        },
+        {
+          "tone": "note",
+          "joins_to": null,
+          "quote": "I don’t mean that the old way was better",
+          "text": "",
+          "alternatives": [],
+          "scale": {
+            "labels": ["Distant", "Formal", "Collegial", "Friendly", "Confiding"],
+            "at": 2
+          },
+          "saved_id": null,
+          "category": "Tone and voice",
+          "rating": "Solid",
+          "label": "Approachability",
+          "why": "Friendly sentence by sentence. You rarely step in as “I,” so the piece can feel like a ruling. This line warms it up.",
+          "block": 5,
+          "action": "note"
+        },
+        {
+          "tone": "note",
+          "joins_to": null,
+          "quote": "Somewhere in the fourth hour of",
+          "text": "What does a show owe its best scene?",
+          "alternatives": [
+            {
+              "label": "Claim",
+              "text": "A story that can’t get worse can’t get better either."
+            },
+            {
+              "label": "Image",
+              "text": "The light she reads by comes from an ice machine."
+            },
+            {
+              "label": "Provocation",
+              "text": "The best scene of the year has been forgotten by its own show."
+            }
+          ],
+          "scale": null,
+          "saved_id": null,
+          "category": "Reader engagement",
+          "rating": "Needs work",
+          "label": "The hook",
+          "why": "The scene hooks. These first words don’t, because they ask the reader to wait for it. Here are four ways in.",
+          "block": 0,
+          "action": "insert_before"
+        },
+        {
+          "tone": "note",
+          "joins_to": null,
+          "quote": "Most shows did both",
+          "text": "",
+          "alternatives": [],
+          "scale": null,
+          "saved_id": null,
+          "category": "Reader engagement",
+          "rating": "Needs work",
+          "label": "Where a reader might leave",
+          "why": "Two paragraphs of television history without a named example. One real scene from an older show would carry them through.",
+          "block": 4,
+          "action": "note"
+        },
+        {
+          "tone": "note",
+          "joins_to": null,
+          "quote": "the best scene of the year",
+          "text": "the best scene in the show",
+          "alternatives": [
+            {
+              "label": "Shorter",
+              "text": "its best scene"
+            },
+            {
+              "label": "Plainer",
+              "text": "the show’s best scene"
+            },
+            {
+              "label": "Sharper",
+              "text": "the only scene anyone will remember"
+            }
+          ],
+          "scale": null,
+          "saved_id": null,
+          "category": "Precision of language",
+          "rating": "Solid",
+          "label": "A claim you can’t back up",
+          "why": "You only discuss one show here. The smaller claim is just as strong.",
+          "block": 0,
+          "action": "replace"
+        }
+      ]
+    },
+    "evidence": {
+      "summary": "The scenes you describe support you well. Two claims about television in general have no source yet.",
+      "findings": [
+        {
+          "tone": "note",
+          "joins_to": null,
+          "quote": "twenty-two hours to fill",
+          "text": "",
+          "alternatives": [],
+          "scale": null,
+          "saved_id": "s2",
+          "category": "Factual accuracy",
+          "rating": "Solid",
+          "label": "Confirm the number",
+          "why": "A common figure for a network season. Your saved interview covers it at 31:40.",
+          "block": 4,
+          "action": "link"
+        },
+        {
+          "tone": "note",
+          "joins_to": null,
+          "quote": "A secret surfaces and sinks again",
+          "text": "",
+          "alternatives": [],
+          "scale": null,
+          "saved_id": "s1",
+          "category": "Evidence and substantiation",
+          "rating": "Must fix",
+          "label": "Needs a source",
+          "why": "Three claims about streaming drama in a row, with nothing behind them. One study in your library supports this directly.",
+          "block": 1,
+          "action": "link"
+        },
+        {
+          "tone": "note",
+          "joins_to": null,
+          "quote": "a man whose crime we have been shown",
+          "text": "",
+          "alternatives": [],
+          "scale": null,
+          "saved_id": null,
+          "category": "Evidence and substantiation",
+          "rating": "Strong",
+          "label": "Supported by the work",
+          "why": "You describe the scene that proves it. No source needed.",
+          "block": 10,
+          "action": "note"
+        },
+        {
+          "tone": "note",
+          "joins_to": null,
+          "quote": "a simple choice",
+          "text": "",
+          "alternatives": [],
+          "scale": null,
+          "saved_id": null,
+          "category": "Source credibility",
+          "rating": "Needs work",
+          "label": "Nothing is cited yet",
+          "why": "One study and one first-hand account would cover both of your factual claims. You have saved one of each.",
+          "block": 4,
+          "action": "note"
+        },
+        {
+          "tone": "note",
+          "joins_to": null,
+          "quote": "nobody misses the amnesia",
+          "text": "Shorter seasons should have helped.",
+          "alternatives": [
+            {
+              "label": "Shorter",
+              "text": "Shorter seasons were the cure."
+            },
+            {
+              "label": "Plainer",
+              "text": "Streaming seasons are shorter, which should have fixed this."
+            },
+            {
+              "label": "Sharper",
+              "text": "Then the seasons got short, and the excuse ran out."
+            }
+          ],
+          "scale": null,
+          "saved_id": null,
+          "category": "Contextual completeness",
+          "rating": "Needs work",
+          "label": "Missing context",
+          "why": "Streaming seasons are much shorter. A reader will raise it if you don’t.",
+          "block": 5,
+          "action": "insert_after"
+        }
+      ]
+    },
+    "fairness": {
+      "summary": "Low risk. The best case for slow television is missing, and you have already saved it.",
+      "findings": [
+        {
+          "tone": "note",
+          "joins_to": null,
+          "quote": "Necessity produced a great deal of filler",
+          "text": "Stillness can be a stake too, if someone is allowed to break it.",
+          "alternatives": [
+            {
+              "label": "Shorter",
+              "text": "Stillness can be a stake."
+            },
+            {
+              "label": "Plainer",
+              "text": "Slow shows can have real stakes, but someone has to lose something."
+            },
+            {
+              "label": "Sharper",
+              "text": "I like a quiet show. I just want it to be hiding something."
+            }
+          ],
+          "scale": null,
+          "saved_id": null,
+          "category": "Fairness and objectivity",
+          "rating": "Needs work",
+          "label": "The other side is missing",
+          "why": "“In Praise of the Plateau,” in your library, argues that stillness has stakes. Answer it in a sentence and the piece gets harder to dismiss.",
+          "block": 5,
+          "action": "insert_after"
+        },
+        {
+          "tone": "note",
+          "joins_to": null,
+          "quote": "The line is good.",
+          "text": "",
+          "alternatives": [],
+          "scale": null,
+          "saved_id": null,
+          "category": "Fairness and objectivity",
+          "rating": "Strong",
+          "label": "Generous where it counts",
+          "why": "You praise the line before you argue with it. That earns the criticism.",
+          "block": 10,
+          "action": "note"
+        },
+        {
+          "tone": "note",
+          "joins_to": null,
+          "quote": "A show about a town that will not speak",
+          "text": "",
+          "alternatives": [],
+          "scale": null,
+          "saved_id": null,
+          "category": "Legal and ethical risk",
+          "rating": "Strong",
+          "label": "No concern",
+          "why": "Opinion about a published work, with the facts described. No claims about private people.",
+          "block": 8,
+          "action": "note"
+        }
+      ]
+    },
+    "value": {
+      "summary": "The debt metaphor is fresh. The news peg is there but buried.",
+      "findings": [
+        {
+          "tone": "note",
+          "joins_to": null,
+          "quote": "what the second one has put in debt",
+          "text": "",
+          "alternatives": [],
+          "scale": null,
+          "saved_id": null,
+          "category": "Originality",
+          "rating": "Solid",
+          "label": "The fresh part",
+          "why": "Plenty of people complain about slow streaming shows. Acts as debt is yours. Lean on it.",
+          "block": 3,
+          "action": "note"
+        },
+        {
+          "tone": "note",
+          "joins_to": null,
+          "quote": "the season ends before they do",
+          "text": "",
+          "alternatives": [],
+          "scale": null,
+          "saved_id": null,
+          "category": "Originality",
+          "rating": "Needs work",
+          "label": "You’ve been near this before",
+          "why": "“Every Ending Is a Refund Policy” (Oct 23) makes a related case. Link it, or say what changed your mind.",
+          "block": 1,
+          "action": "note"
+        },
+        {
+          "tone": "note",
+          "joins_to": null,
+          "quote": "renewed to do",
+          "text": "",
+          "alternatives": [],
+          "scale": null,
+          "saved_id": null,
+          "category": "Editorial relevance",
+          "rating": "Needs work",
+          "label": "Your news peg is buried",
+          "why": "The renewal is why this matters this week. It is the last clause of the second-to-last paragraph.",
+          "block": 12,
+          "action": "note"
+        }
+      ]
+    },
+    "flow": {
+      "summary": "Six of ten joins hold. Two are weak and two jump.",
+      "findings": [
+        {
+          "tone": "note",
+          "joins_to": 1,
+          "quote": "",
+          "text": "",
+          "alternatives": [],
+          "scale": null,
+          "saved_id": null,
+          "category": "Narrative structure",
+          "rating": "Strong",
+          "label": "Join",
+          "why": "The scene ends with the show moving on. The next paragraph names that habit.",
+          "block": 0,
+          "action": "note"
+        },
+        {
+          "tone": "note",
+          "joins_to": 3,
+          "quote": "",
+          "text": "That is a second-act problem.",
+          "alternatives": [
+            {
+              "label": "Shorter",
+              "text": "The problem has a name."
+            },
+            {
+              "label": "Plainer",
+              "text": "The trouble starts in the second act."
+            },
+            {
+              "label": "Sharper",
+              "text": "Somebody stole the second act."
+            }
+          ],
+          "scale": null,
+          "saved_id": null,
+          "category": "Narrative structure",
+          "rating": "Needs work",
+          "label": "Join",
+          "why": "You name the habit, then define second acts without saying why. The reader has to supply the link.",
+          "block": 1,
+          "action": "insert_before"
+        },
+        {
+          "tone": "note",
+          "joins_to": 4,
+          "quote": "",
+          "text": "",
+          "alternatives": [],
+          "scale": null,
+          "saved_id": null,
+          "category": "Narrative structure",
+          "rating": "Strong",
+          "label": "Join",
+          "why": "“Understood this” picks up the rule you just stated.",
+          "block": 3,
+          "action": "note"
+        },
+        {
+          "tone": "note",
+          "joins_to": 5,
+          "quote": "",
+          "text": "",
+          "alternatives": [],
+          "scale": null,
+          "saved_id": null,
+          "category": "Narrative structure",
+          "rating": "Strong",
+          "label": "Join",
+          "why": "You answer the obvious objection straight away.",
+          "block": 4,
+          "action": "note"
+        },
+        {
+          "tone": "note",
+          "joins_to": 7,
+          "quote": "",
+          "text": "The Long Harbor has the time, and it fills it with weather.",
+          "alternatives": [
+            {
+              "label": "Shorter",
+              "text": "This show has weather."
+            },
+            {
+              "label": "Plainer",
+              "text": "The Long Harbor fills its time with scenery instead."
+            },
+            {
+              "label": "Sharper",
+              "text": "What The Long Harbor has is fog."
+            }
+          ],
+          "scale": null,
+          "saved_id": null,
+          "category": "Narrative structure",
+          "rating": "Must fix",
+          "label": "Join",
+          "why": "You go from old television to this show’s fog with only a heading between them.",
+          "block": 5,
+          "action": "insert_after"
+        },
+        {
+          "tone": "note",
+          "joins_to": 8,
+          "quote": "",
+          "text": "The rest of the town is just as quiet.",
+          "alternatives": [
+            {
+              "label": "Shorter",
+              "text": "Everything else is quiet too."
+            },
+            {
+              "label": "Plainer",
+              "text": "The same thing happens with the plot."
+            },
+            {
+              "label": "Sharper",
+              "text": "Nobody is mending anything else."
+            }
+          ],
+          "scale": null,
+          "saved_id": null,
+          "category": "Narrative structure",
+          "rating": "Needs work",
+          "label": "Join",
+          "why": "The net scene and the silence make the same point. Nothing says so.",
+          "block": 7,
+          "action": "insert_before"
+        },
+        {
+          "tone": "note",
+          "joins_to": 10,
+          "quote": "",
+          "text": "",
+          "alternatives": [],
+          "scale": null,
+          "saved_id": null,
+          "category": "Narrative structure",
+          "rating": "Strong",
+          "label": "Join",
+          "why": "“What it wants from us instead” turns neatly off the refusal to speak.",
+          "block": 8,
+          "action": "note"
+        },
+        {
+          "tone": "note",
+          "joins_to": 11,
+          "quote": "",
+          "text": "",
+          "alternatives": [],
+          "scale": null,
+          "saved_id": null,
+          "category": "Narrative structure",
+          "rating": "Strong",
+          "label": "Join",
+          "why": "You ask for an hour in the water, then say what that hour would have shown.",
+          "block": 10,
+          "action": "note"
+        },
+        {
+          "tone": "note",
+          "joins_to": 12,
+          "quote": "",
+          "text": "The same is true of plot.",
+          "alternatives": [
+            {
+              "label": "Shorter",
+              "text": "So with plot."
+            },
+            {
+              "label": "Plainer",
+              "text": "This is true of stories in general."
+            },
+            {
+              "label": "Sharper",
+              "text": "Plots keep the same books."
+            }
+          ],
+          "scale": null,
+          "saved_id": null,
+          "category": "Narrative structure",
+          "rating": "Must fix",
+          "label": "Join",
+          "why": "You leap from one man’s forgiveness to all stories. It is your biggest claim and it arrives unannounced.",
+          "block": 11,
+          "action": "insert_before"
+        },
+        {
+          "tone": "note",
+          "joins_to": 14,
+          "quote": "",
+          "text": "",
+          "alternatives": [],
+          "scale": null,
+          "saved_id": null,
+          "category": "Narrative structure",
+          "rating": "Strong",
+          "label": "Join",
+          "why": "“I keep going back” returns to the opening on purpose.",
+          "block": 12,
+          "action": "note"
+        }
+      ]
+    },
+    "copy": {
+      "summary": "Six errors and eleven notes on style. The errors are quick. Most of the style notes are about cutting words around a good line.",
+      "findings": [
+        {
+          "tone": "error",
+          "joins_to": null,
+          "quote": "harbormasters",
+          "text": "harbormaster’s",
+          "alternatives": [],
+          "scale": null,
+          "saved_id": null,
+          "category": "Mechanics and style",
+          "rating": "Must fix",
+          "label": "Apostrophe",
+          "why": "She is the harbormaster’s daughter, so it needs the possessive.",
+          "block": 0,
+          "action": "replace"
+        },
+        {
+          "tone": "error",
+          "joins_to": null,
+          "quote": "behaved",
+          "text": "behaves",
+          "alternatives": [],
+          "scale": null,
+          "saved_id": null,
+          "category": "Mechanics and style",
+          "rating": "Must fix",
+          "label": "Tense",
+          "why": "The rest of this paragraph is in the present tense: finds, reads, ends, begins.",
+          "block": 0,
+          "action": "replace"
+        },
+        {
+          "tone": "style",
+          "joins_to": null,
+          "quote": "I think it could perhaps be argued that this is not a mistake.",
+          "text": "This is not a mistake.",
+          "alternatives": [
+            {
+              "label": "Shorter",
+              "text": "None of this is a mistake."
+            },
+            {
+              "label": "Plainer",
+              "text": "I don’t think this is a mistake."
+            },
+            {
+              "label": "Sharper",
+              "text": "Nobody forgot."
+            }
+          ],
+          "scale": null,
+          "saved_id": null,
+          "category": "Mechanics and style",
+          "rating": "Needs work",
+          "label": "Wordy",
+          "why": "Three hedges in a row. The next sentence makes the claim confidently, so this one can too.",
+          "block": 1,
+          "action": "replace"
+        },
+        {
+          "tone": "style",
+          "joins_to": null,
+          "quote": "It is a thing that has become more and more common in",
+          "text": "It has become the house style of",
+          "alternatives": [
+            {
+              "label": "Shorter",
+              "text": "It is the house style of"
+            },
+            {
+              "label": "Plainer",
+              "text": "It is more and more common in"
+            },
+            {
+              "label": "Sharper",
+              "text": "It is the whole business model of"
+            }
+          ],
+          "scale": null,
+          "saved_id": null,
+          "category": "Mechanics and style",
+          "rating": "Needs work",
+          "label": "Wordy",
+          "why": "Seven words go by before the sentence says anything. “House style” also says it is deliberate, which is your point.",
+          "block": 1,
+          "action": "replace"
+        },
+        {
+          "tone": "style",
+          "joins_to": null,
+          "quote": "renders its narrative stakes concrete",
+          "text": "makes its people pay",
+          "alternatives": [
+            {
+              "label": "Shorter",
+              "text": "gets expensive"
+            },
+            {
+              "label": "Plainer",
+              "text": "makes things matter"
+            },
+            {
+              "label": "Sharper",
+              "text": "sends the bill"
+            }
+          ],
+          "scale": null,
+          "saved_id": null,
+          "category": "Mechanics and style",
+          "rating": "Needs work",
+          "label": "Jargon",
+          "why": "Your next two sentences talk about promises, collecting and debt. Plain money words keep the metaphor going.",
+          "block": 3,
+          "action": "replace"
+        },
+        {
+          "tone": "style",
+          "joins_to": null,
+          "quote": "no hallway, no passage, no way of getting from the one to the other",
+          "text": "no hallway between them",
+          "alternatives": [
+            {
+              "label": "Shorter",
+              "text": "no hallway"
+            },
+            {
+              "label": "Plainer",
+              "text": "no way to get from one to the other"
+            },
+            {
+              "label": "Sharper",
+              "text": "nothing in between but a wall"
+            }
+          ],
+          "scale": null,
+          "saved_id": null,
+          "category": "Mechanics and style",
+          "rating": "Needs work",
+          "label": "Repetition",
+          "why": "Three phrases for one image. The first is the strongest, and the sentence ends harder on it.",
+          "block": 3,
+          "action": "replace"
+        },
+        {
+          "tone": "error",
+          "joins_to": null,
+          "quote": "recieved",
+          "text": "received",
+          "alternatives": [],
+          "scale": null,
+          "saved_id": null,
+          "category": "Mechanics and style",
+          "rating": "Must fix",
+          "label": "Spelling",
+          "why": "Misspelled.",
+          "block": 4,
+          "action": "replace"
+        },
+        {
+          "tone": "error",
+          "joins_to": null,
+          "quote": "the the",
+          "text": "the",
+          "alternatives": [],
+          "scale": null,
+          "saved_id": null,
+          "category": "Mechanics and style",
+          "rating": "Must fix",
+          "label": "Repeated word",
+          "why": "“The” appears twice.",
+          "block": 4,
+          "action": "replace"
+        },
+        {
+          "tone": "style",
+          "joins_to": null,
+          "quote": "various different kinds of consequence",
+          "text": "consequences",
+          "alternatives": [
+            {
+              "label": "Shorter",
+              "text": "damage"
+            },
+            {
+              "label": "Plainer",
+              "text": "things that happened to people"
+            },
+            {
+              "label": "Sharper",
+              "text": "wreckage"
+            }
+          ],
+          "scale": null,
+          "saved_id": null,
+          "category": "Mechanics and style",
+          "rating": "Needs work",
+          "label": "Wordy",
+          "why": "“Various,” “different” and “kinds of” all say the same thing.",
+          "block": 5,
+          "action": "replace"
+        },
+        {
+          "tone": "error",
+          "joins_to": null,
+          "quote": "Harbor Master",
+          "text": "harbormaster",
+          "alternatives": [],
+          "scale": null,
+          "saved_id": null,
+          "category": "Mechanics and style",
+          "rating": "Must fix",
+          "label": "Consistency",
+          "why": "Your opening writes this as one lowercase word. This fixes the other three places together.",
+          "block": 7,
+          "action": "replace_all"
+        },
+        {
+          "tone": "style",
+          "joins_to": null,
+          "quote": "and it is shot so patiently and lit so carefully and scored so sparely that it took me most of a second viewing to notice that it has nothing to do with anything that comes before it or after it.",
+          "text": "shot so patiently and lit so carefully that I needed a second viewing to notice it has nothing to do with anything around it.",
+          "alternatives": [
+            {
+              "label": "Shorter",
+              "text": "so beautifully made that I didn’t notice, at first, that it has no reason to be there."
+            },
+            {
+              "label": "Plainer",
+              "text": "filmed with such care that it took me two viewings to see it has nothing to do with the story."
+            },
+            {
+              "label": "Sharper",
+              "text": "a sequence so beautiful that it took me two viewings to catch it doing nothing."
+            }
+          ],
+          "scale": null,
+          "saved_id": null,
+          "category": "Mechanics and style",
+          "rating": "Needs work",
+          "label": "Rhythm",
+          "why": "The joke arrives after four joined clauses. Cutting two of them lets it land.",
+          "block": 7,
+          "action": "replace"
+        },
+        {
+          "tone": "error",
+          "joins_to": null,
+          "quote": "found them, is not mentioned",
+          "text": "found them, are not mentioned",
+          "alternatives": [],
+          "scale": null,
+          "saved_id": null,
+          "category": "Mechanics and style",
+          "rating": "Must fix",
+          "label": "Agreement",
+          "why": "The subject is plural: the books, and the girl.",
+          "block": 8,
+          "action": "replace"
+        },
+        {
+          "tone": "style",
+          "joins_to": null,
+          "quote": "This is why it fails.",
+          "text": "That silence is why the season fails.",
+          "alternatives": [
+            {
+              "label": "Shorter",
+              "text": "The silence is the failure."
+            },
+            {
+              "label": "Plainer",
+              "text": "The season fails because nobody talks about it."
+            },
+            {
+              "label": "Sharper",
+              "text": "Here the season quietly gives up."
+            }
+          ],
+          "scale": null,
+          "saved_id": null,
+          "category": "Mechanics and style",
+          "rating": "Needs work",
+          "label": "Unclear",
+          "why": "“This” could mean the diesel or the silence, and “it” could mean the scene or the show.",
+          "block": 8,
+          "action": "replace"
+        },
+        {
+          "tone": "style",
+          "joins_to": null,
+          "quote": "insists that we forgive",
+          "text": "asks us to forgive",
+          "alternatives": [
+            {
+              "label": "Shorter",
+              "text": "forgives"
+            },
+            {
+              "label": "Plainer",
+              "text": "wants us to forgive"
+            },
+            {
+              "label": "Sharper",
+              "text": "would like us to forgive"
+            }
+          ],
+          "scale": null,
+          "saved_id": null,
+          "category": "Mechanics and style",
+          "rating": "Needs work",
+          "label": "Overstated",
+          "why": "The line you quote next is gentle, and the music only “agrees.” “Insists” is louder than your evidence.",
+          "block": 10,
+          "action": "replace"
+        },
+        {
+          "tone": "style",
+          "joins_to": null,
+          "quote": "To have forgiven him, we would have needed to see what he cost people, which the show withholds, because mercy is cheap without a bill.",
+          "text": "Mercy is cheap without a bill. To forgive him, we need to see what he cost people, and the show won’t show us.",
+          "alternatives": [
+            {
+              "label": "Shorter",
+              "text": "Mercy is cheap without a bill, and the show never sends one."
+            },
+            {
+              "label": "Plainer",
+              "text": "We can’t really forgive him, because we never see what he cost anyone."
+            },
+            {
+              "label": "Sharper",
+              "text": "Mercy without a bill is just a discount."
+            }
+          ],
+          "scale": null,
+          "saved_id": null,
+          "category": "Mechanics and style",
+          "rating": "Needs work",
+          "label": "Buried point",
+          "why": "Your best line is the last six words of a three-part sentence. This puts it first.",
+          "block": 11,
+          "action": "replace"
+        },
+        {
+          "tone": "style",
+          "joins_to": null,
+          "quote": "At the end of the day, a story",
+          "text": "A story",
+          "alternatives": [
+            {
+              "label": "Shorter",
+              "text": "Stories"
+            },
+            {
+              "label": "Plainer",
+              "text": "Any story"
+            },
+            {
+              "label": "Sharper",
+              "text": "The trouble is simple: a story"
+            }
+          ],
+          "scale": null,
+          "saved_id": null,
+          "category": "Mechanics and style",
+          "rating": "Needs work",
+          "label": "Cliché",
+          "why": "The stock phrase softens the strongest claim in the piece.",
+          "block": 12,
+          "action": "replace"
+        },
+        {
+          "tone": "note",
+          "joins_to": null,
+          "quote": "It is a metaphor for everything the show refuses to say.",
+          "text": "",
+          "alternatives": [],
+          "scale": null,
+          "saved_id": null,
+          "category": "Mechanics and style",
+          "rating": "Needs work",
+          "label": "Over-explained",
+          "why": "The image already does this work. Consider ending on “The ice machine hums.” This one is yours to decide, so there is no rewrite.",
+          "block": 14,
+          "action": "note"
+        }
+      ]
+    }
+  },
+  "report": {
+    "headline": "Not ready yet, but close.",
+    "summary": "Source the claim about streaming and fix six errors, and this could run. The argument is better than its order: your real premise is in the second-to-last paragraph.",
+    "ratings": [
+      {
+        "category": "Thesis and central argument",
+        "rating": "Needs work",
+        "verdict": "Stated in part early. The full version arrives near the end."
+      },
+      {
+        "category": "Logical integrity",
+        "rating": "Solid",
+        "verdict": "The forgiveness argument is sound. One step about older television pulls two ways."
+      },
+      {
+        "category": "Intellectual rigor",
+        "rating": "Needs work",
+        "verdict": "One show carries a claim about a whole medium."
+      },
+      {
+        "category": "Rhetorical effectiveness",
+        "rating": "Strong",
+        "verdict": "The ice machine argues for you."
+      },
+      {
+        "category": "Narrative structure",
+        "rating": "Needs work",
+        "verdict": "Four joins between paragraphs need help."
+      },
+      {
+        "category": "Clarity and accessibility",
+        "rating": "Strong",
+        "verdict": "Short sentences and plain verbs."
+      },
+      {
+        "category": "Tone and voice",
+        "rating": "Strong",
+        "verdict": "Dry throughout, and funniest when it is flat."
+      },
+      {
+        "category": "Reader engagement",
+        "rating": "Needs work",
+        "verdict": "Strong image, slow first words, one sag in the middle."
+      },
+      {
+        "category": "Precision of language",
+        "rating": "Solid",
+        "verdict": "One superlative you can’t back up."
+      },
+      {
+        "category": "Factual accuracy",
+        "rating": "Solid",
+        "verdict": "One figure to confirm."
+      },
+      {
+        "category": "Evidence and substantiation",
+        "rating": "Must fix",
+        "verdict": "The claim about streaming has no source."
+      },
+      {
+        "category": "Source credibility",
+        "rating": "Needs work",
+        "verdict": "Nothing is cited yet."
+      },
+      {
+        "category": "Contextual completeness",
+        "rating": "Needs work",
+        "verdict": "You never mention that streaming seasons are shorter."
+      },
+      {
+        "category": "Fairness and objectivity",
+        "rating": "Needs work",
+        "verdict": "The case for slow television is missing."
+      },
+      {
+        "category": "Legal and ethical risk",
+        "rating": "Strong",
+        "verdict": "Fair comment on a published work."
+      },
+      {
+        "category": "Originality",
+        "rating": "Solid",
+        "verdict": "The metaphor is yours. The complaint is common."
+      },
+      {
+        "category": "Editorial relevance",
+        "rating": "Needs work",
+        "verdict": "Your peg is the renewal, and it’s in a subordinate clause."
+      },
+      {
+        "category": "Mechanics and style",
+        "rating": "Must fix",
+        "verdict": "Six errors and eleven style notes."
+      }
+    ]
+  },
+  "letter": {
+    "paragraphs": [
+      "You trust an object to carry the argument in the first paragraph, and you trust it again in the last. The ice machine works. Leave it alone.",
+      "The best sentence here is the one about stories that can’t get worse. Everything before it is gathering evidence for a claim the reader hasn’t heard yet."
+    ],
+    "fixes": [
+      {
+        "text": "Move that claim up. It comes near the very end.",
+        "block": 12
+      },
+      {
+        "text": "Give the concession a real example or cut it. As it stands it sounds reluctant.",
+        "block": 5
+      },
+      {
+        "text": "Spend longer on the diesel conversation. It proves more than the net does.",
+        "block": 8
+      }
+    ],
+    "question": "Who is the show protecting by staying quiet? You write “for reasons of its own” and move on. I wanted the reasons."
+  },
+  "research": {
+    "question": "Why do streaming dramas avoid consequences?",
+    "brief": [
+      "Most sources agree that losing ad breaks changed where dramas put their turns [1], and several writers say it also made them gentler [2]. The strongest disagreement is about whether that is a loss. Defenders of slow television argue that stillness is its own kind of risk [4], and that older shows confused noise with stakes.",
+      "Nobody here tests the claim that viewers forgive characters less when they haven’t seen the harm. That gap may be yours to fill."
+    ],
+    "sources": [
+      {
+        "title": "The Cliff Was Load-Bearing",
+        "url": "https://example.com/the-cliff-was-load-bearing",
+        "publisher": "Structure Notes",
+        "kind": "Article",
+        "date": "2025",
+        "stance": "agrees",
+        "quote": "Take away the break and you take away the reason to break anything."
+      },
+      {
+        "title": "Why My Characters Got Nicer",
+        "url": "https://example.com/why-my-characters-got-nicer",
+        "publisher": "Room Tone",
+        "kind": "Video",
+        "date": "2026",
+        "stance": "agrees",
+        "quote": "I had twelve weeks, no ads, and no reason to be cruel."
+      },
+      {
+        "title": "Reversal Frequency in Serialized Drama",
+        "url": "https://example.com/reversal-frequency-in-serialized-drama",
+        "publisher": "Journal of Screen Form",
+        "kind": "Paper",
+        "date": "2024",
+        "stance": "agrees",
+        "quote": "Reversals per hour declined in eleven of fourteen series."
+      },
+      {
+        "title": "The Noise We Called Drama",
+        "url": "https://example.com/the-noise-we-called-drama",
+        "publisher": "Canto Quarterly",
+        "kind": "Article",
+        "date": "2026",
+        "stance": "disagrees",
+        "quote": "We mistook the slammed door for the argument."
+      },
+      {
+        "title": "Name one amnesia plot you’d bring back.",
+        "url": "https://example.com/name-one-amnesia-plot-you-d-bring-back",
+        "publisher": "@latefeeder",
+        "kind": "Post",
+        "date": "2026",
+        "stance": "disagrees",
+        "quote": "Name one amnesia plot you’d bring back."
+      },
+      {
+        "title": "Renewal Season",
+        "url": "https://example.com/renewal-season",
+        "publisher": "Northlight Magazine",
+        "kind": "Article",
+        "date": "2026",
+        "stance": "context",
+        "quote": "Two thirds of renewals now come before the finale airs."
+      }
+    ]
+  }
+}

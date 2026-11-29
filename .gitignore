@@ -1,0 +1,19 @@
+/node_modules
+/.next/
+/out/
+/coverage
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+npm-debug.log*
+.vercel
+
+# secrets and local data
+.env*
+!.env.example
+/data/
+*.db
+*.pem
+
+# the early clickable prototype
+/prototype/
