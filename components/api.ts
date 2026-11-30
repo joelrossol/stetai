@@ -1,22 +1,34 @@
-export class ApiError extends Error {
-  constructor(
-    message: string,
-    public status: number,
-    public data?: unknown,
-  ) {
-    super(message);
+import { ApiError } from "@/lib/local/errors";
+import { local } from "./local";
+
+export { ApiError };
+
+interface Options {
+  method?: string;
+  body?: unknown;
+  form?: FormData;
+  keepalive?: boolean;
+}
+const methodOf = (o: Options) => o.method ?? (o.body || o.form ? "POST" : "GET");
+
+/** Asks whichever studio is on screen: the demo in this window, or the real one on the server. */
+export async function api<T = unknown>(path: string, opts: Options = {}): Promise<T> {
+  const demo = local();
+  if (!demo) return server<T>(path, opts);
+  try {
+    return (await demo.answer(methodOf(opts), path, (opts.body ?? {}) as Record<string, unknown>)) as T;
+  } catch (e) {
+    if (e instanceof ApiError) throw e;
+    throw new ApiError(e instanceof Error ? e.message : "Something went wrong.", 0);
   }
 }
 
 /** Calls this app's server. A lapsed sign-in goes to the sign-in page and comes back here afterwards. */
-export async function api<T = unknown>(
-  path: string,
-  opts: { method?: string; body?: unknown; form?: FormData; keepalive?: boolean } = {},
-): Promise<T> {
+export async function server<T = unknown>(path: string, opts: Options = {}): Promise<T> {
   let res: Response;
   try {
     res = await fetch(path, {
-      method: opts.method ?? (opts.body || opts.form ? "POST" : "GET"),
+      method: methodOf(opts),
       headers: opts.body ? { "Content-Type": "application/json" } : undefined,
       body: opts.form ?? (opts.body ? JSON.stringify(opts.body) : undefined),
       keepalive: opts.keepalive,

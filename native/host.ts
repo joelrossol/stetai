@@ -1,4 +1,4 @@
-import type { Db } from "./backend/store";
+import type { Db } from "./claude-store";
 
 /** What the Claude app gives this page. Every part can be missing, and the app has to make sense without it. */
 

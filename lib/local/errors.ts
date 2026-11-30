@@ -1,4 +1,4 @@
-/** The screens ask for data the way they ask a web server, so problems look the way a server's would. */
+/** A problem with something the screens asked for, whether a server answered or the studio in this window did. */
 export class ApiError extends Error {
   constructor(
     message: string,

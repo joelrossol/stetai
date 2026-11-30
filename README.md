@@ -7,6 +7,7 @@ A private writing studio for one person. You write in it, keep what you read in 
 ![Copy edit: each change is marked in the text with a card to accept or reject it](docs/review.png)
 
 - [What it does](#what-it-does)
+- [The demo](#the-demo)
 - [Try it on your computer](#try-it-on-your-computer)
 - [Put it on Vercel](#put-it-on-vercel)
 - [Connect Claude](#connect-claude)
@@ -68,6 +69,16 @@ Stet checks Claude's work before showing it to you. A suggestion is dropped if t
 
 Everything except reviews, research and web sources works with no AI at all.
 
+## The demo
+
+The first time you open Stet, it asks whether to look around a demo or start using it. The demo is a full studio of made-up pieces, saved items and finished reviews. It's the same in the web version and the installed app.
+
+- **It saves nothing.** It lives only in that window's memory and never reaches your database. Reload, and it's gone.
+- **Once you start, you won't see it again,** on any device. Starting is recorded with your writing. If you wrote something of your own in the demo, you can bring it with you.
+- **On the web, it's behind your sign-in,** and Claude doesn't run in it. In the installed app it can, on your plan.
+
+If you added samples with an earlier version, starting takes them out. Any you changed go to the Trash.
+
 ## Try it on your computer
 
 You need [Node.js](https://nodejs.org) 22 or newer.
@@ -80,7 +91,7 @@ npm install
 npm run dev
 ```
 
-Open <http://127.0.0.1:3400> and choose **Add sample studio** to look around with a finished review. *Settings > Saving and backup > Remove samples* takes it out again.
+Open <http://127.0.0.1:3400>. The first screen asks whether to [look around a demo](#the-demo) or start.
 
 With no sign-in set up, the app opens without a password and only answers to this computer. Your data is in `data/stet.db`.
 
@@ -122,7 +133,7 @@ Then choose **Deploy**.
 
 **5. Redeploy.** In **Deployments**, open the menu on the latest one and choose **Redeploy**, so it picks up the database.
 
-Open your project's address and sign in. If anything is missing, you'll see a page that names it.
+Open your project's address and sign in. If anything is missing, you'll see a page that names it. Once you're in, you can [look around a demo](#the-demo) or start.
 
 **6. Install it as an app (optional).** On your deployed address, in Chrome choose **⋮ > Cast, Save and Share > Install page as app**. In Safari, **File > Add to Dock**. On a phone, **Share > Add to Home Screen**. It opens in its own window and is the same Stet.
 
@@ -257,9 +268,9 @@ npm run build:app
 
 This writes `native/dist/stet.html`. Publish it as a Claude artifact with the `db` (root rule: read and write `owner`), `user`, `sample`, `assets`, `downloads` and `desktop` capabilities, then choose **Install as app** in the Claude desktop app.
 
-**The demo.** The first time, the app asks whether to look around a demo or start. The demo lives only in that window's memory and never reaches storage. Once you start, it can't be reached again, on any device. Anyone else the app is shared with sees the demo and never your writing.
+Anyone else the app is shared with sees [the demo](#the-demo) and never your writing.
 
-The code is in `native/`. `native/backend/store.ts` is the only part that knows where things are kept.
+The code is in `native/`. `native/claude-store.ts` is the only part that knows about Claude's storage. The studio behind it, in `lib/local/`, is the one the demo runs on too.
 
 ## Where your writing lives
 
@@ -290,6 +301,7 @@ A review is a request in a queue. Whoever picks it up gets the instructions, the
 | `lib/doc/` | The document: export, finding quotations, applying a change, following paragraphs through edits |
 | `lib/claude/` | Instructions, the form answers take, and the checks on them |
 | `lib/server/` | Database, sign-in, queue, connector |
+| `lib/local/` | A studio that runs in the window: the demo, and what the installed app is built on |
 | `bridge/` | The program that runs Claude Code |
 | `native/` | The installed Claude app |
 | `extension/` | The browser extension |

@@ -1,11 +1,10 @@
 import type { z } from "zod";
 import type { Task } from "@/lib/claude/prompts";
 import { OUT } from "@/lib/claude/schemas";
-import type { Child, Desktop, Sample } from "../host";
+import type { Kind, Runner } from "@/lib/local/runner";
+import type { Child, Desktop, Sample } from "./host";
 
 /** Asks Claude for things. Most requests run on your own Claude plan, inside the app, with no key and no setup. */
-
-type Kind = keyof typeof OUT;
 
 const EXPLAIN: Record<string, string> = {
   not_granted: "Stet isn’t allowed to ask Claude. Close the app, open it again and choose Allow.",
@@ -81,7 +80,7 @@ export function salvage(text: string): unknown {
   return findings.length ? { summary: summary ? (JSON.parse(summary) as string) : "", findings } : null;
 }
 
-export class Claude {
+export class Claude implements Runner {
   constructor(
     private sample: Sample | null,
     private desktop: Desktop | null,

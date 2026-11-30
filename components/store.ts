@@ -54,6 +54,10 @@ interface State {
   }) => Promise<Piece>;
   edit: (id: string, patch: PiecePatch) => void;
   flush: (id: string) => Promise<void>;
+  /** Sends everything that hasn't been saved. */
+  settle: () => Promise<void>;
+  /** Forgets what's on screen, so nothing from one studio shows in another. */
+  clear: () => void;
   resolve: (id: string, keep: "mine" | "theirs") => Promise<void>;
   takePiece: (p: Piece) => void;
   replacePiece: (p: Piece) => void;
@@ -72,7 +76,9 @@ const inFlight = new Map<string, Promise<void>>();
 let toastTimer: ReturnType<typeof setTimeout>;
 
 const draftKey = (id: string) => `stet-draft-${id}`;
+/** A copy of unsaved typing, in case the window closes. The demo keeps none. */
 const keepDraft = (id: string, rev: number, patch: PiecePatch) => {
+  if (useStore.getState().boot?.demo) return;
   try {
     localStorage.setItem(draftKey(id), JSON.stringify({ rev, patch }));
   } catch {
@@ -249,6 +255,28 @@ export const useStore = create<State>((set, get) => {
       inFlight.set(id, work);
       await work;
       inFlight.delete(id);
+    },
+
+    settle: async () => {
+      await Promise.all([...pending.keys()].map((id) => get().flush(id)));
+    },
+
+    clear: () => {
+      timers.forEach(clearTimeout);
+      timers.clear();
+      pending.clear();
+      set({
+        boot: null,
+        bootError: null,
+        full: {},
+        saving: {},
+        conflict: {},
+        reviews: {},
+        toast: null,
+        dialog: null,
+        settingsTab: "general",
+        filters: {},
+      });
     },
 
     resolve: async (id, keep) => {

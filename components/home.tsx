@@ -1,15 +1,12 @@
 "use client";
 
-import { useState } from "react";
 import { PIECE_TYPES } from "@/lib/catalog";
 import type { PieceMeta } from "@/lib/types";
-import { api } from "./api";
 import { Frame } from "./frame";
 import { DocIcon, Icon, NewDocIcon } from "./icons";
-import { SAMPLES_IN_STUDIO } from "./platform";
 import { go } from "./router";
 import { SavedCard } from "./saved";
-import { fail, useStore } from "./store";
+import { useStore } from "./store";
 import { shortDate, when } from "./ui";
 
 export function Tile({ piece }: { piece: PieceMeta }) {
@@ -45,42 +42,19 @@ export function NewTile() {
   );
 }
 
-function Welcome() {
-  const load = useStore((s) => s.load);
+function Empty() {
   const set = useStore((s) => s.set);
-  const [busy, setBusy] = useState(false);
   return (
     <section className="lead">
       <NewDocIcon />
       <div>
         <h1>Start something.</h1>
-        <p className="last">
-          Your pieces will live here.
-          {SAMPLES_IN_STUDIO && " If you’d like to look around first, add a sample studio with a finished review to try."}
-        </p>
+        <p className="last">Your pieces will live here.</p>
         <div className="acts">
           <button className="pill primary" onClick={() => set({ dialog: "new" })}>
             <Icon name="plus" />
             New piece
           </button>
-          {SAMPLES_IN_STUDIO && (
-            <button
-              className="pill line"
-              disabled={busy}
-              onClick={async () => {
-                setBusy(true);
-                try {
-                  await api("/api/seed", { method: "POST" });
-                  await load();
-                } catch (e) {
-                  fail(e);
-                }
-                setBusy(false);
-              }}
-            >
-              {busy ? "Adding samples" : "Add sample studio"}
-            </button>
-          )}
         </div>
       </div>
     </section>
@@ -126,7 +100,7 @@ export function Home() {
               </div>
             </section>
           ) : (
-            <Welcome />
+            <Empty />
           )}
           {live.length > 0 && (
             <section>

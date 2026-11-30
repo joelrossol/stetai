@@ -7,7 +7,7 @@ import { deepLink, hostOf } from "@/lib/url";
 import { api } from "./api";
 import { DrawerButton, Frame } from "./frame";
 import { Art, Icon } from "./icons";
-import { READS_PAGES } from "./platform";
+import { READS_LATER, readsPages } from "./platform";
 import { go } from "./router";
 import { fail, say, useStore } from "./store";
 import { IconButton, Seg, Wait, when } from "./ui";
@@ -104,7 +104,7 @@ function AddLink() {
         disabled={busy}
         onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
       />
-      {!READS_PAGES && (
+      {!readsPages() && (
         <>
           <input name="title" className="rail-input" placeholder="Title (optional)" aria-label="Title" disabled={busy} />
           <textarea
@@ -271,7 +271,7 @@ function AddText({ item, onDone, onRead }: { item: Saved; onDone: (body: object)
       <h3>The page itself</h3>
       <p className="muted">Keep its text here so you can search it and pull passages from it.</p>
       <p className="acts">
-        {item.url && (
+        {READS_LATER && item.url && (
           <button
             className="pill line sm"
             disabled={busy}
@@ -483,7 +483,7 @@ function SavedPanel({ id }: { id: string }) {
             ))}
           </div>
         )}
-        {!READS_PAGES && !s.text && <AddText item={s} onDone={patch} onRead={(n) => setS(n)} />}
+        {!readsPages() && !s.text && <AddText item={s} onDone={patch} onRead={(n) => setS(n)} />}
         {s.text && (
           <div className="blk art-t">
             {s.text

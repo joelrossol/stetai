@@ -4,9 +4,10 @@
  */
 import { spawn } from "node:child_process";
 import { createHash, randomBytes, scryptSync } from "node:crypto";
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { createClient } from "@libsql/client";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 
@@ -163,11 +164,113 @@ const J = async (u, o = {}) => {
   });
   return { status: x.status, data: await x.json().catch(() => null), headers: x.headers };
 };
+
+// An earlier version of Stet kept its samples in the database. These put some there the way it did.
+const sample = JSON.parse(readFileSync(path.join(root, "lib/sample/sample.json"), "utf8"));
+const inline = (x) =>
+  x
+    .split(/(\*[^*]+\*)/)
+    .filter(Boolean)
+    .map((t) =>
+      t.startsWith("*") ? { type: "text", text: t.slice(1, -1), marks: [{ type: "italic" }] } : { type: "text", text: t },
+    );
+const sampleDoc = (blocks) => ({
+  type: "doc",
+  content: blocks.length
+    ? blocks.map((b) =>
+        b.t === "h2"
+          ? { type: "heading", attrs: { level: 2 }, content: inline(b.x) }
+          : { type: "paragraph", content: inline(b.x) },
+      )
+    : [{ type: "paragraph" }],
+});
+const fill = async (pieces, saved) => {
+  const made = { pieces: [], saved: [], folders: [], labels: [], research: "" };
+  const folders = new Map();
+  for (const f of sample.folders) {
+    const x = (await J("/api/folders", { body: { name: f.name, parentId: folders.get(f.parent) ?? null } })).data;
+    folders.set(f.key, x.id);
+    made.folders.push(x.id);
+  }
+  for (const p of sample.pieces.slice(0, pieces)) {
+    const { title, type, status, labels, dek, work, due, published: publishedAt } = p;
+    const folderId = folders.get(p.folder) ?? null;
+    const x = await J("/api/pieces", {
+      body: { title, type, status, labels, dek, work, due, publishedAt, folderId, doc: sampleDoc(p.blocks) },
+    });
+    made.pieces.push(x.data.id);
+  }
+  for (const s of sample.saved.slice(0, saved)) made.saved.push((await J("/api/saved", { body: s })).data.saved.id);
+  made.labels = (await J("/api/bootstrap")).data.labels.map((l) => l.id);
+  return made;
+};
+const asSamples = async (made) => {
+  const file = createClient({ url: `file:${path.join(data, "stet.db")}` });
+  await file.execute("UPDATE pieces SET updated_at = substr(updated_at, 1, 10) || 'T16:00:00.000Z'");
+  await file.execute({ sql: "INSERT INTO settings (key, value) VALUES ('samples', ?)", args: [JSON.stringify(made)] });
+  await file.execute("DELETE FROM settings WHERE key = 'started'");
+  file.close();
+};
+const bootstrap = async () => (await J("/api/bootstrap")).data;
+
+console.log("Starting");
+let a = await bootstrap();
+check("a new studio hasn't started, and has nothing made up in it", !a.started && !a.demo && !a.samples && !a.pieces.length);
+await J("/api/seed", { method: "POST" });
+check("there's no way to put the demo in the database", !(await bootstrap()).pieces.length);
+r = await fetch(B + "/api/start", { method: "POST" });
+check("starting needs sign-in", r.status === 401, r.status);
+r = await fetch(B + "/api/start", { method: "POST", headers: { ...H, "sec-fetch-site": "cross-site" } });
+check("another site can't start it", r.status === 403 && !(await bootstrap()).started, r.status);
+let made = await fill(3, 2);
+await asSamples(made);
+a = await bootstrap();
+check("samples alone don't count as starting", !a.started && a.samples && a.pieces.length === 3, JSON.stringify(a.started));
+await J(`/api/pieces/${made.pieces[0]}`, { method: "PATCH", body: { title: "Reworked sample" } });
+check("working on a sample doesn't either", !(await bootstrap()).started);
+a = await J("/api/start", { method: "POST" });
+check(
+  "starting keeps a sample that was worked on, in the Trash",
+  a.status === 200 && a.data.trashed === 1,
+  JSON.stringify(a.data),
+);
+a = await bootstrap();
+check(
+  "and takes the rest out",
+  a.started && !a.samples && a.pieces.length === 1 && a.pieces[0].deletedAt && !a.saved.length && !a.folders.length,
+  JSON.stringify([a.started, a.samples, a.pieces.length, a.saved.length, a.folders.length]),
+);
+a = await J("/api/start", { method: "POST" });
+check("starting again changes nothing", a.status === 200 && a.data.trashed === 0);
+await J(`/api/pieces/${made.pieces[0]}`, { method: "DELETE" });
+a = await bootstrap();
+check("an empty studio that has started stays started", a.started && a.pieces.length === 0);
+
 console.log("Pieces");
-let a = await J("/api/seed", { method: "POST" });
-check("samples load", a.data?.pieces === 19 && a.data.saved === 12, JSON.stringify(a.data));
-a = await J("/api/seed", { method: "POST" });
-check("samples load only once", a.status === 409);
+made = await fill(19, 12);
+a = await bootstrap();
+check("a full studio loads", a.pieces.length === 19 && a.saved.length === 12, `${a.pieces.length} ${a.saved.length}`);
+a = await J("/api/pieces", {
+  body: {
+    title: "Brought",
+    type: "criticism",
+    status: "Revising",
+    dek: "D",
+    kicker: "K",
+    work: "W",
+    issue: "4",
+    due: "2030-01-02",
+  },
+});
+check(
+  "a piece keeps everything it's made with",
+  a.status === 200 &&
+    ["Revising", "D", "K", "W", "4", "2030-01-02", null].join() ===
+      [a.data.status, a.data.dek, a.data.kicker, a.data.work, a.data.issue, a.data.due, a.data.publishedAt].join(),
+  JSON.stringify(a.data).slice(0, 300),
+);
+await J(`/api/pieces/${a.data.id}`, { method: "PATCH", body: { deleted: true } });
+await J(`/api/pieces/${a.data.id}`, { method: "DELETE" });
 let pc = (await J("/api/pieces", { body: { title: "T", type: "blog" } })).data;
 const doc = (t) => ({ type: "doc", content: [{ type: "paragraph", content: [{ type: "text", text: t }] }] });
 a = await J(`/api/pieces/${pc.id}`, { method: "PATCH", body: { doc: doc("one"), rev: 1 } });
@@ -487,9 +590,12 @@ check("tokens can't be read back", !JSON.stringify(list).includes(tok.claude) &&
 await J(`/api/tokens/${conn.id}`, { method: "DELETE" });
 check("disconnecting ends it at once", (await T(t2.access_token, "/api/mcp")).status === 401);
 
-console.log("Taking the samples out");
+console.log("Samples among your own work");
+await asSamples(made);
+a = await bootstrap();
+check("your own work counts as having started", a.started && a.samples);
 await J(`/api/pieces/${main.id}`, { method: "PATCH", body: { title: "Mine now" } });
-a = await J("/api/seed", { method: "DELETE" });
+a = await J("/api/samples", { method: "DELETE" });
 check("keeps a sample that was worked on, in the Trash", a.data?.trashed === 1, JSON.stringify(a.data));
 a = (await J("/api/bootstrap")).data;
 check(
@@ -507,7 +613,7 @@ check(
   "keeps saved items that aren't samples",
   a.saved.length > 0 && !a.saved.some((x) => x.title === "Act Breaks Without Breaks"),
 );
-check("there's nothing to remove twice", (await J("/api/seed", { method: "DELETE" })).status === 404);
+check("there's nothing to remove twice", (await J("/api/samples", { method: "DELETE" })).status === 404);
 
 await down(p);
 rmSync(data, { recursive: true, force: true });

@@ -1,5 +1,5 @@
-import { answer } from "./backend/routes";
-import { ApiError } from "./backend/errors";
+import { ApiError } from "@/lib/local/errors";
+import { answer } from "@/lib/local/routes";
 import { current } from "./current";
 
 export { ApiError };

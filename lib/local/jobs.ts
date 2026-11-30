@@ -15,8 +15,8 @@ import { blocksOf, docText, numberedText } from "@/lib/doc/model";
 import type { Job, JobKind, ResearchRun, SourcePick } from "@/lib/types";
 import { safeUrl } from "@/lib/url";
 import type { JobInput } from "@/lib/server/jobs";
-import type { Claude } from "./claude";
 import { ApiError, missing } from "./errors";
+import type { Runner } from "./runner";
 import { newId, now, type Studio } from "./studio";
 
 /** Requests to Claude. They run in this window, so closing it stops them. */
@@ -29,7 +29,7 @@ export class Jobs {
   private stops = new Map<string, AbortController>();
   constructor(
     private studio: Studio,
-    private claude: Claude,
+    private claude: Runner,
   ) {}
 
   active = (): Job[] => [...this.jobs.values()].filter((j) => j.status === "running");
@@ -46,6 +46,7 @@ export class Jobs {
   }
 
   async create(input: JobInput): Promise<Job> {
+    if (this.claude.off) throw new ApiError(this.claude.off, 409);
     const pieceId = "pieceId" in input ? input.pieceId : null;
     if (pieceId && !docText((await this.studio.getPiece(pieceId)).doc).trim()) throw new ApiError("Write something first.", 400);
     const same = this.active().find((j) => JSON.stringify(j.input) === JSON.stringify(input));

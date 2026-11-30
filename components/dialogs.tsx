@@ -242,7 +242,7 @@ function Data() {
   const clear = async () => {
     setBusy(true);
     try {
-      const { trashed } = await api<{ trashed: number }>("/api/seed", { method: "DELETE" });
+      const { trashed } = await api<{ trashed: number }>("/api/samples", { method: "DELETE" });
       set({ dialog: null });
       go("/");
       await load();
@@ -257,8 +257,9 @@ function Data() {
       <div>
         <h3>Saving</h3>
         <p className="muted">
-          Pieces save as you type. A version is kept before every review and whenever you press ⌘S. If your connection drops,
-          changes wait in this browser and are sent when it returns.
+          {boot.demo
+            ? "You’re exploring a demo, so nothing you change is kept. Once you start, pieces save as you type."
+            : "Pieces save as you type. A version is kept before every review and whenever you press ⌘S. If your connection drops, changes wait in this browser and are sent when it returns."}
         </p>
       </div>
       <div>
@@ -273,10 +274,10 @@ function Data() {
       </div>
       {boot.samples && (
         <div>
-          <h3>Sample studio</h3>
+          <h3>Samples</h3>
           <p className="muted">
-            Removes the sample pieces, saved items, folders and research. Samples you’ve changed go to the Trash. Nothing you made
-            yourself is touched.
+            An earlier version of Stet added sample pieces, saved items, folders and research here. This takes them out. Samples
+            you’ve changed go to the Trash, and nothing you made yourself is touched.
           </p>
           <button className="pill line" disabled={busy} onClick={() => void clear()}>
             {busy ? "Removing" : "Remove samples"}

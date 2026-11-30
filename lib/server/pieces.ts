@@ -68,6 +68,13 @@ export const createSchema = z.object({
   status: z.enum(STATUSES).default("Draft"),
   folderId: z.string().nullable().default(null),
   labels: z.array(z.string().max(60)).max(30).default([]),
+  dek: z.string().max(1000).default(""),
+  kicker: z.string().max(120).default(""),
+  work: z.string().max(300).default(""),
+  issue: z.string().max(40).default(""),
+  cover: z.string().max(500).nullable().default(null),
+  due: date.nullable().default(null),
+  publishedAt: date.nullable().default(null),
   doc: docSchema.optional(),
 });
 
@@ -98,8 +105,26 @@ export async function createPiece(input: z.input<typeof createSchema>): Promise<
   const doc = v.doc ?? emptyDoc();
   await batch([
     {
-      sql: `INSERT INTO pieces (id, title, type, status, folder_id, doc, excerpt, words, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      args: [id, v.title, v.type, v.status, v.folderId, JSON.stringify(doc), excerptOf(doc), docWords(doc), t, t],
+      sql: `INSERT INTO pieces (id, title, type, status, folder_id, dek, kicker, work, issue, cover, due, published_at, doc, excerpt, words, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      args: [
+        id,
+        v.title,
+        v.type,
+        v.status,
+        v.folderId,
+        v.dek,
+        v.kicker,
+        v.work,
+        v.issue,
+        v.cover,
+        v.due,
+        v.publishedAt,
+        JSON.stringify(doc),
+        excerptOf(doc),
+        docWords(doc),
+        t,
+        t,
+      ],
     },
     ...indexStatements("piece", id, v.title, docText(doc)),
   ]);

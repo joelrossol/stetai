@@ -1,6 +1,6 @@
 import { fail, say } from "@/components/store";
 import { shrink } from "@/components/write/shrink";
-import { exportZip } from "./backend/export";
+import { exportZip } from "@/lib/local/export";
 import { current } from "./current";
 import { host } from "./host";
 
@@ -8,8 +8,8 @@ import { host } from "./host";
 
 /** Each save is a few writes to Claude's storage, so typing pauses a little longer before one is sent. */
 export const SAVE_DELAY = 1500;
-export const READS_PAGES = false;
-export const SAMPLES_IN_STUDIO = false;
+export const readsPages = (): boolean => false;
+export const READS_LATER = true;
 
 export const isUpload = (src: string): boolean => /^(\/_blob\/|data:image\/)/.test(src);
 

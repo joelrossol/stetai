@@ -2,9 +2,9 @@ import type { JobInput } from "@/lib/server/jobs";
 import { kindOf, readDocument } from "@/lib/page";
 import type { Finding, Piece, Saved } from "@/lib/types";
 import { cleanUrl, hostOf } from "@/lib/url";
-import type { Claude } from "./claude";
 import { ApiError } from "./errors";
 import type { Jobs } from "./jobs";
+import type { Runner } from "./runner";
 import type { Studio } from "./studio";
 
 /** The screens ask for things by address, as they would from a server. This answers them from the studio. */
@@ -12,7 +12,7 @@ import type { Studio } from "./studio";
 export interface Backend {
   studio: Studio;
   jobs: Jobs;
-  claude: Claude;
+  claude: Runner;
 }
 
 /** What a link is before its page has been read. */
@@ -50,6 +50,8 @@ export async function answer(b: Backend, method: string, address: string, body: 
         claude: { mode: "app", apiKey: false, bridgeSeen: null, model: "" },
         jobs: b.jobs.active(),
         signIn: false,
+        started: !s.demo,
+        demo: s.demo,
         samples: false,
       };
     case "POST pieces":
@@ -155,5 +157,5 @@ export async function answer(b: Backend, method: string, address: string, body: 
     case "PATCH settings":
       return s.patchSettings(body);
   }
-  throw new ApiError("That isn’t available in the app.", 404);
+  throw new ApiError("That isn’t available here.", 404);
 }

@@ -5,12 +5,13 @@ import { snapshot } from "@/lib/doc/follow";
 import { blocksOf } from "@/lib/doc/model";
 import { sampleDoc } from "@/lib/sample/doc";
 import sample from "@/lib/sample/sample.json";
-import { MemoryStore, type Row } from "./store";
+import { MemoryStore } from "./store";
 import { newId, now, Studio } from "./studio";
+import type { Piece } from "@/lib/types";
 
 /**
- * A made-up studio to explore. It lives only in this window's memory and never touches real storage,
- * so there is nothing to clean up and no way for it to turn up later among your own work.
+ * A made-up studio to explore, the same one in the installed app and on the web. It lives only in this window's
+ * memory and never touches real storage, so there is nothing to clean up and it can't turn up later among your own work.
  * Every show, book, outlet and person in it is invented.
  */
 export async function demoStudio(): Promise<{ studio: Studio; ids: Set<string> }> {
@@ -82,20 +83,25 @@ export async function demoStudio(): Promise<{ studio: Studio; ids: Set<string> }
   return { studio, ids: new Set([...pieces.values(), ...saved.values()]) };
 }
 
-/** Copies what someone wrote for themselves in the demo into their real studio. The samples stay behind. */
-export async function bring(from: Studio, to: Studio, sampleIds: Set<string>): Promise<number> {
-  const mine = from.listPieces().filter((p) => !sampleIds.has(p.id) && !p.deletedAt);
-  for (const m of mine) {
+const mine = (from: Studio, sampleIds: Set<string>) => from.listPieces().filter((p) => !sampleIds.has(p.id) && !p.deletedAt);
+export const ownPieces = (from: Studio, sampleIds: Set<string>): string[] =>
+  mine(from, sampleIds).map((p) => p.title || "Untitled");
+
+/**
+ * Copies what someone wrote for themselves in the demo into their real studio. The samples stay behind.
+ * "done" remembers what has gone across, so trying again after a failure copies nothing twice.
+ */
+export async function bring(
+  from: Studio,
+  keep: (p: Omit<Piece, "folderId" | "labels">) => Promise<unknown>,
+  sampleIds: Set<string>,
+  done: Set<string>,
+): Promise<void> {
+  for (const m of mine(from, sampleIds)) {
+    if (done.has(m.id)) continue;
     const { folderId, labels, ...p } = await from.getPiece(m.id);
     void [folderId, labels];
-    await to.createPiece(p);
+    await keep(p);
+    done.add(m.id);
   }
-  return mine.length;
 }
-export const ownPieces = (from: Studio, sampleIds: Set<string>): string[] =>
-  from
-    .listPieces()
-    .filter((p) => !sampleIds.has(p.id) && !p.deletedAt)
-    .map((p) => p.title || "Untitled");
-
-export type { Row };

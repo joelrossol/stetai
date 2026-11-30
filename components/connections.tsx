@@ -22,6 +22,23 @@ function Code({ text }: { text: string }) {
 }
 
 export function Connections() {
+  const demo = useStore((s) => s.boot!.demo);
+  return demo ? (
+    <div className="setb">
+      <p className="now">
+        You’re exploring a demo, so <b>there’s nothing to connect yet</b>.
+      </p>
+      <p className="muted">
+        Once you start using Stet, this is where you connect Claude, through Claude Code on your computer, the Claude app or an
+        API key. It’s also where you connect the browser extension.
+      </p>
+    </div>
+  ) : (
+    <Manage />
+  );
+}
+
+function Manage() {
   const claude = useStore((s) => s.boot!.claude);
   const { patchBoot } = useStore.getState();
   const [tokens, setTokens] = useState<TokenInfo[] | null>(null);

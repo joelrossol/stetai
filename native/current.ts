@@ -1,4 +1,4 @@
-import type { Backend } from "./backend/routes";
+import type { Backend } from "@/lib/local/routes";
 
 /** The studio on screen: the demo, or the real one. Never both. */
 let backend: Backend | null = null;

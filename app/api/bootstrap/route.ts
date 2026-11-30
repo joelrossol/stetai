@@ -4,12 +4,12 @@ import { owner } from "@/lib/server/http";
 import { listFolders, listLabels } from "@/lib/server/organize";
 import { listPieces } from "@/lib/server/pieces";
 import { listSaved } from "@/lib/server/saved";
-import { hasSamples } from "@/lib/server/seed";
 import { claudeStatus, getSettings } from "@/lib/server/settings";
+import { startState } from "@/lib/server/start";
 import type { Bootstrap } from "@/lib/types";
 
 export const GET = owner(async (): Promise<Bootstrap> => {
-  const [pieces, folders, labels, saved, research, settings, claude, jobs, samples] = await Promise.all([
+  const [pieces, folders, labels, saved, research, settings, claude, jobs, start] = await Promise.all([
     listPieces(),
     listFolders(),
     listLabels(),
@@ -18,7 +18,7 @@ export const GET = owner(async (): Promise<Bootstrap> => {
     getSettings(),
     claudeStatus(),
     activeJobs(),
-    hasSamples(),
+    startState(),
   ]);
-  return { pieces, folders, labels, saved, research, settings, claude, jobs, signIn: signInRequired(), samples };
+  return { pieces, folders, labels, saved, research, settings, claude, jobs, signIn: signInRequired(), demo: false, ...start };
 });

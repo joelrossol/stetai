@@ -197,6 +197,10 @@ export interface Bootstrap {
   claude: ClaudeStatus;
   jobs: Job[];
   signIn: boolean;
-  /** Whether the sample studio is in place, so it can be taken out again. */
+  /** Whether the owner has begun using this studio. Until then they can look around the demo, and after that never again. */
+  started: boolean;
+  /** Whether this is the demo, which keeps nothing. */
+  demo: boolean;
+  /** Whether samples from an earlier version of Stet are still here, so they can be taken out. */
   samples: boolean;
 }

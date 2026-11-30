@@ -1,12 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { Claude, salvage, tidy } from "@/native/backend/claude";
-import { bring, demoStudio, ownPieces } from "@/native/backend/demo";
-import { exportZip } from "@/native/backend/export";
-import { Jobs } from "@/native/backend/jobs";
-import { answer, type Backend } from "@/native/backend/routes";
-import { match, search } from "@/native/backend/search";
-import { allTexts, ClaudeStore, delText, getText, MemoryStore, putText, type Db, type Row } from "@/native/backend/store";
-import { Studio, thin } from "@/native/backend/studio";
+import { bring, demoStudio, ownPieces } from "@/lib/local/demo";
+import { exportZip } from "@/lib/local/export";
+import { Jobs } from "@/lib/local/jobs";
+import { answer, type Backend } from "@/lib/local/routes";
+import { match, search } from "@/lib/local/search";
+import { allTexts, delText, getText, MemoryStore, putText, type Row } from "@/lib/local/store";
+import { Studio, thin } from "@/lib/local/studio";
+import { Claude, salvage, tidy } from "@/native/claude";
+import { ClaudeStore, type Db } from "@/native/claude-store";
 import type { DocNode } from "@/lib/doc/model";
 import type { Bootstrap, Finding, Piece, Review, Saved, VersionMeta } from "@/lib/types";
 
@@ -205,9 +206,9 @@ describe("the app's studio, on Claude storage", () => {
     expect(added.doc.content!.map((n) => n.type)).toEqual(["paragraph", "sourceQuote", "paragraph"]);
     const boot = await call<Bootstrap>("GET", "bootstrap");
     expect(boot.saved[0].usedIn).toEqual([p.id]);
-    expect([boot.samples, boot.signIn, boot.claude.mode]).toEqual([false, false, "app"]);
+    expect([boot.started, boot.demo, boot.samples, boot.signIn, boot.claude.mode]).toEqual([true, false, false, false, "app"]);
     expect(await call("GET", "search?q=harb")).toHaveLength(2);
-    await expect(call("POST", "seed")).rejects.toMatchObject({ status: 404 });
+    await expect(call("POST", "start")).rejects.toMatchObject({ status: 404 });
     await expect(call("POST", "saved", { fetch: "javascript:alert(1)" })).rejects.toMatchObject({ status: 400 });
   });
   it("makes a zip with pictures left out gracefully", async () => {
@@ -237,7 +238,9 @@ describe("the demo", () => {
     const db = new FakeDb();
     const live = new Studio(new ClaudeStore(db), false);
     await live.load();
-    expect(await bring(demo, live, ids)).toBe(1);
+    const done = new Set<string>();
+    await bring(demo, (p) => live.createPiece(p), ids, done);
+    expect([...done]).toEqual([mine.id]);
     expect(live.listPieces().map((p) => p.title)).toEqual(["Mine"]);
     expect(live.listPieces()[0].id).not.toBe(mine.id);
     expect(live.overview().saved).toEqual([]);
